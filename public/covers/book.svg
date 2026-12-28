@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#6f342c"/>
+  <circle cx="1010" cy="120" r="190" fill="#86463a" opacity=".7"/>
+  <g transform="rotate(6 600 340)">
+    <rect x="300" y="120" width="520" height="450" rx="8" fill="#2b1612" opacity=".35"/>
+    <path d="M300 140a20 20 0 0 1 20-20h300v450H320a20 20 0 0 0-20 20Z" fill="#f3e9d6"/>
+    <path d="M900 140a20 20 0 0 0-20-20H620v430h260a20 20 0 0 1 20 20Z" fill="#e6d8bd"/>
+    <path d="M600 120h20v450h-20Z" fill="#c9b593"/>
+    <g stroke="#bfa988" stroke-width="3" opacity=".8"><path d="M350 200h200M350 235h180M350 270h200M350 340h150M650 200h200M650 235h150"/></g>
+    <rect x="350" y="380" width="110" height="10" rx="5" fill="#6f342c"/>
+    <rect x="650" y="390" width="170" height="80" rx="6" fill="none" stroke="#6f342c" stroke-width="2"/>
+  </g>
+  <text x="90" y="110" font-family="Georgia, serif" font-size="34" font-style="italic" fill="#f3e9d6">Read slowly.</text>
+  <text x="1110" y="610" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="20" letter-spacing="6" fill="#f3e9d6" opacity=".7">LIFE &amp; BOOKS</text>
+</svg>

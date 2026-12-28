@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#2f4a3e"/>
+  <g stroke="#8db4a0" stroke-opacity=".26" stroke-width="1">
+    <path d="M0 75h1200M0 150h1200M0 225h1200M0 300h1200M0 375h1200M0 450h1200M0 525h1200M0 600h1200"/>
+    <path d="M75 0v675M150 0v675M225 0v675M300 0v675M375 0v675M450 0v675M525 0v675M600 0v675M675 0v675M750 0v675M825 0v675M900 0v675M975 0v675M1050 0v675M1125 0v675"/>
+  </g>
+  <circle cx="850" cy="250" r="145" fill="#e9a66f"/>
+  <rect x="120" y="180" width="430" height="9" fill="#f4efe3"/>
+  <rect x="120" y="230" width="330" height="9" fill="#f4efe3" opacity=".65"/>
+  <rect x="120" y="280" width="380" height="9" fill="#f4efe3" opacity=".4"/>
+  <rect x="120" y="360" width="150" height="44" rx="22" fill="none" stroke="#f4efe3" stroke-width="2"/>
+  <text x="195" y="389" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="17" letter-spacing="3" fill="#f4efe3">BUILD</text>
+  <path d="M170 500l60 40-60 40M260 580h100" fill="none" stroke="#f4efe3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1090" y="125" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="20" letter-spacing="6" fill="#f4efe3" opacity=".8">ENGINEERING</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#1c1b18"/>
+  <rect x="70" y="70" width="1060" height="535" rx="18" fill="#252420" stroke="#3b3931" stroke-width="2"/>
+  <circle cx="120" cy="118" r="9" fill="#b4452b"/><circle cx="152" cy="118" r="9" fill="#d5a24c"/><circle cx="184" cy="118" r="9" fill="#6f9a82"/>
+  <path d="M70 160h1060" stroke="#3b3931" stroke-width="2"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="27">
+    <text x="130" y="240" fill="#8b8577">01</text><text x="220" y="240" fill="#e8aa76">const</text><text x="320" y="240" fill="#f1ecdf">idea</text><text x="405" y="240" fill="#8b8577">=</text><text x="450" y="240" fill="#9fc0ae">notes</text><text x="545" y="240" fill="#8b8577">.</text><text x="570" y="240" fill="#e8aa76">find</text><text x="655" y="240" fill="#8b8577">(</text><text x="680" y="240" fill="#d9b26f">"curiosity"</text><text x="880" y="240" fill="#8b8577">);</text>
+    <text x="130" y="310" fill="#8b8577">02</text><text x="220" y="310" fill="#e8aa76">while</text><text x="325" y="310" fill="#8b8577">(</text><text x="350" y="310" fill="#9fc0ae">idea</text><text x="435" y="310" fill="#8b8577">) {</text>
+    <text x="130" y="380" fill="#8b8577">03</text><text x="260" y="380" fill="#f1ecdf">build</text><text x="360" y="380" fill="#8b8577">(</text><text x="390" y="380" fill="#9fc0ae">idea</text><text x="475" y="380" fill="#8b8577">);</text>
+    <text x="130" y="450" fill="#8b8577">04</text><text x="260" y="450" fill="#f1ecdf">write</text><text x="360" y="450" fill="#8b8577">(</text><text x="390" y="450" fill="#9fc0ae">idea</text><text x="475" y="450" fill="#8b8577">);</text>
+    <text x="260" y="520" fill="#8b8577">}</text>
+    <text x="220" y="575" fill="#6f9a82">▍</text>
+  </g>
+  <text x="1095" y="128" text-anchor="end" font-family="Consolas, monospace" font-size="19" letter-spacing="4" fill="#8b8577">~/notes/log</text>
+</svg>

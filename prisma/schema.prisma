@@ -1,0 +1,278 @@
+// Prisma schema for 「墨与码」个人博客
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CommentStatus {
+  PENDING
+  APPROVED
+  HIDDEN
+}
+
+enum LikeTarget {
+  POST
+  PROJECT
+}
+
+enum ReportStatus {
+  PENDING
+  RESOLVED
+  DISMISSED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  role          Role      @default(USER)
+  bio           String?   @db.VarChar(500)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts   Account[]
+  sessions   Session[]
+  posts      Post[]
+  projects   Project[]
+  comments   Comment[]
+  likes      Like[]
+  bookmarks  Bookmark[]
+  reports    CommentReport[]
+  auditLogs  AuditLog[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?  @db.VarChar(300)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  posts       Post[]
+}
+
+model Tag {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  createdAt DateTime  @default(now())
+  posts     PostTag[]
+}
+
+model PostTag {
+  postId String
+  tagId  String
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([tagId])
+}
+
+model Post {
+  id            String     @id @default(cuid())
+  title         String     @db.VarChar(160)
+  slug          String     @unique @db.VarChar(180)
+  excerpt       String     @db.VarChar(400)
+  contentJson   Json
+  contentHtml   String     @db.Text
+  plainText     String     @db.Text
+  coverImage    String?    @db.VarChar(500)
+  status        PostStatus @default(DRAFT)
+  featured      Boolean    @default(false)
+  readingTime   Int        @default(1)
+  viewCount     Int        @default(0)
+  publishedAt   DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  authorId      String
+  categoryId    String?
+
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  category  Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags      PostTag[]
+  comments  Comment[]
+  likes     Like[]
+  bookmarks Bookmark[]
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+  @@index([authorId])
+}
+
+model Project {
+  id            String        @id @default(cuid())
+  title         String        @db.VarChar(160)
+  slug          String        @unique @db.VarChar(180)
+  summary       String        @db.VarChar(400)
+  contentJson   Json
+  contentHtml   String        @db.Text
+  plainText     String        @db.Text
+  coverImage    String?       @db.VarChar(500)
+  techStack     String[]      @default([])
+  demoUrl       String?       @db.VarChar(500)
+  repoUrl       String?       @db.VarChar(500)
+  status        ProjectStatus @default(DRAFT)
+  featured      Boolean       @default(false)
+  sortOrder     Int           @default(0)
+  startedAt     DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  authorId      String
+
+  author User   @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  likes  Like[]
+
+  @@index([status, sortOrder])
+  @@index([authorId])
+}
+
+model Comment {
+  id        String        @id @default(cuid())
+  content   String        @db.VarChar(2000)
+  status    CommentStatus @default(APPROVED)
+  postId    String
+  authorId  String
+  parentId  String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  post    Post            @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author  User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent  Comment?        @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies Comment[]       @relation("CommentReplies")
+  reports CommentReport[]
+
+  @@index([postId, status])
+  @@index([authorId])
+  @@index([parentId])
+}
+
+model CommentReport {
+  id         String       @id @default(cuid())
+  reason     String       @db.VarChar(40)
+  detail     String?      @db.VarChar(500)
+  status     ReportStatus @default(PENDING)
+  commentId  String
+  reporterId String
+  createdAt  DateTime     @default(now())
+
+  comment  Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  reporter User    @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@unique([commentId, reporterId])
+  @@index([status])
+}
+
+model Like {
+  id         String     @id @default(cuid())
+  targetType LikeTarget
+  postId     String?
+  projectId  String?
+  userId     String
+  createdAt  DateTime   @default(now())
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post    Post?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, targetType, postId])
+  @@unique([userId, targetType, projectId])
+  @@index([postId])
+  @@index([projectId])
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  postId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@index([postId])
+}
+
+model Setting {
+  key   String @id @db.VarChar(80)
+  value String @db.Text
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String   @db.VarChar(80)
+  entityType String   @db.VarChar(60)
+  entityId   String?  @db.VarChar(80)
+  meta       Json?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([actorId])
+}

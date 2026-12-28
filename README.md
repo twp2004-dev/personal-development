@@ -1,0 +1,274 @@
+<div align="center">
+
+# 墨与码 · Notes & Code
+
+**一个可以长期使用的个人博客与作品集网站**
+
+记录工程实践、设计随笔与独立思考 —— 写作、发布、作品展示与读者互动一站式完成。
+
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Prisma 7 · PostgreSQL 18 · Auth.js · TipTap 3
+
+</div>
+
+![墨与码首页](docs/screenshots/home.png)
+
+## 项目简介
+
+墨与码（Notes & Code）是按照《个人博客网站完整开发执行方案》实现的第一版完整个人博客：前台采用「象牙纸色 + 朱红 + 宋体大标题」的编辑式排版，支持深色模式与移动端；后台提供富文本写作、项目作品集、评论审核、用户与站点设置等完整运营能力。
+
+## 功能一览
+
+| 模块 | 已实现的功能 |
+| --- | --- |
+| 首页 | 首屏 Hero 与站点数据、本期推荐、最近文章、分类入口、热门标签、精选项目、作者介绍与加入社区引导 |
+| 文章 | 分页列表、分类与标签筛选、分类/标签归档页、详情页（自动目录锚点、阅读进度条、阅读量、代码块排版、作者卡、相关文章） |
+| 作品集 | 公开项目列表、按技术栈筛选、项目详情、访问演示与仓库链接、点赞 |
+| 搜索 | 站内搜索文章与项目（标题/摘要/正文/标签/技术栈），热门标签推荐，无结果空状态 |
+| 关于与 SEO | 关于页（站点设置驱动）、联系邮箱、sitemap.xml、robots.txt、canonical、Open Graph、Twitter Card、JSON-LD 结构化数据 |
+| 读者账号 | 注册、登录、退出、个人资料、修改密码、头像首字母卡片 |
+| 读者互动 | 点赞、收藏、发表评论与回复、举报评论；个人中心查看我的收藏/点赞/评论及审核状态 |
+| 后台概览 | 已发布文章、草稿、项目、待审评论、待处理举报、用户、点赞、收藏等统计，最近内容与待办 |
+| 文章管理 | TipTap 富文本编辑器（标题、列表、引用、链接、图片、代码块、分隔线等）、工具栏、预览、保存为草稿/发布、撤回、归档、删除、自动拼音 Slug、封面预设、标签与分类、精选标记 |
+| 项目管理 | 新建/编辑/发布/下架/删除项目，技术栈标签、演示与仓库链接、排序、精选标记、发布时间 |
+| 评论管理 | 按状态筛选（全部/待审核/已公开/已隐藏/举报）、关键词搜索、通过/隐藏/退回待审、处理举报、永久删除评论（级联清理回复与举报） |
+| 用户管理 | 搜索用户、按角色筛选、分页、修改角色（USER / ADMIN），不能修改自己的角色 |
+| 分类与标签 | 新建、编辑、删除分类与标签，查看文章数量，删除分类后文章保留为未分类 |
+| 站点设置 | 站点名称、标语、描述、首屏文案、作者信息、关于内容、联系邮箱、GitHub/Twitter、页脚文案等 14 项配置 |
+| 安全与工程 | 密码 bcrypt 哈希、Auth.js JWT 会话、服务端权限校验、HTML 白名单净化、Zod 校验、登录失败限制、评论频率限制、审计日志、演示数据 Seed、Prisma 迁移、单元测试与 Playwright 端到端测试 |
+
+| 首页 | 后台概览 |
+| --- | --- |
+| ![首页](docs/screenshots/home.png) | ![后台概览](docs/screenshots/dashboard.png) |
+
+| 文章列表 | 文章详情 |
+| --- | --- |
+| ![文章列表](docs/screenshots/blog.png) | ![文章详情](docs/screenshots/article.png) |
+
+| 项目作品集 | 移动端文章页 |
+| --- | --- |
+| ![项目作品集](docs/screenshots/projects.png) | ![移动端文章页](docs/screenshots/article-mobile.png) |
+
+## 技术栈
+
+| 类别 | 选型 |
+| --- | --- |
+| 框架 | Next.js 16.5.3（App Router、Turbopack、Server Actions）、React 19.3.1、TypeScript 5 |
+| 样式与 UI | Tailwind CSS 4.3.3、Noto Serif SC 中文字体、lucide-react 图标、next-themes 深色模式 |
+| 数据库 | PostgreSQL 18.7（本地端口 5433）、Prisma 7.10.1（driver adapter：@prisma/adapter-pg） |
+| 认证 | Auth.js / NextAuth v5 beta（Credentials + JWT）、bcryptjs |
+| 编辑器 | TipTap 3.35.3（StarterKit、Image、Placeholder） |
+| 校验与安全 | Zod 4、sanitize-html、server-only |
+| 工具 | pinyin-pro（拼音 Slug）、date-fns、clsx + tailwind-merge、tsx |
+| 测试与质量 | Vitest 5（单元测试）、Playwright 1.66.1（端到端测试）、ESLint 10、Prettier 3 |
+
+## 快速开始
+
+### 运行环境
+
+- Windows 10/11 + PowerShell（数据库脚本为 PowerShell 编写）
+- Node.js（建议 22 LTS 及以上）与 npm
+- PostgreSQL：本机便携版位于 `D:\myblog-tools\pgsql`，数据目录 `D:\myblog-pgdata`，端口 `5433`，日志 `D:\myblog-pg.log`
+
+> 当前这台电脑已经完成依赖安装、数据库初始化、演示数据导入和生产构建，可直接按下方「当前电脑直接启动」运行。
+
+### 当前电脑直接启动
+
+```powershell
+cd D:\个人博客AI开发
+npm run db:start   # 启动本地 PostgreSQL（已在运行时自动跳过）
+npm run dev        # 开发模式，http://localhost:3000
+```
+
+也可以运行已经构建好的生产版本：
+
+```powershell
+npm run build
+npm run start      # http://localhost:3000
+```
+
+数据库是一个便携版 PostgreSQL 进程，不是 Windows 系统服务：**电脑重启后需先执行 `npm run db:start`**。停止数据库使用 `npm run db:stop`。
+
+### 演示账号
+
+| 角色 | 邮箱 | 密码 | 说明 |
+| --- | --- | --- | --- |
+| 管理员 / 站长 | `admin@example.com` | `Admin123456!` | 可进入 `/dashboard` 管理内容、评论、用户与设置 |
+| 普通读者 | `reader@example.com` | `Reader123456!` | 可点赞、收藏、评论、举报 |
+| 普通读者 | `reader2@example.com` | `Reader123456!` | 演示读者账号 |
+
+以上是本机 `.env` 当前使用的演示口令，**仅用于本地体验**。正式使用前请修改 `.env` 中的 `ADMIN_PASSWORD`、`DEMO_PASSWORD`，修改管理员邮箱请同时调整 `ADMIN_EMAIL`，然后运行 `npm run db:seed`（Seed 会重置这三个演示账号的密码，并幂等更新演示内容）。
+
+### 从零搭建（配置新环境）
+
+1. 准备 PostgreSQL 18 实例并创建数据库 `my_blog`。便携版可放在纯英文路径（本机为 `D:\myblog-tools\pgsql`），数据目录也不要包含中文路径（本机为 `D:\myblog-pgdata`）：
+
+   ```powershell
+   # 仅首次初始化数据目录时需要（示例口令认证方式）
+   & D:\myblog-tools\pgsql\bin\initdb.exe -D D:\myblog-pgdata -U postgres -A scram-sha-256 --encoding=UTF8 --locale=C
+   npm run db:start
+   & D:\myblog-tools\pgsql\bin\createdb.exe -h 127.0.0.1 -p 5433 -U postgres my_blog
+   ```
+
+   已有其它 PostgreSQL 实例时无需使用脚本，只需把连接串填入 `.env` 的 `DATABASE_URL`。
+2. 安装依赖：`npm install`
+3. 复制环境变量文件：`Copy-Item .env.example .env`，并按下方说明填写。
+4. 生成 Prisma Client 并执行迁移：
+
+   ```powershell
+   npm run db:generate
+   npm run db:deploy
+   npm run db:seed
+   ```
+
+5. 启动：`npm run dev`，浏览器打开 <http://localhost:3000>。
+
+### 环境变量
+
+| 变量 | 说明 |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL 连接串，本机为 `postgresql://postgres:<密码>@127.0.0.1:5433/my_blog?schema=public` |
+| `AUTH_SECRET` | Auth.js 会话签名密钥，至少 32 字节随机字符串（如 `openssl rand -base64 32`） |
+| `AUTH_TRUST_HOST` | 本地或自托管环境设为 `true` |
+| `NEXT_PUBLIC_SITE_URL` | 站点公开地址，用于 canonical、sitemap、Open Graph；本机为 `http://localhost:3000` |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Seed 脚本创建/重置的管理员账号与密码 |
+| `DEMO_EMAIL` / `DEMO_PASSWORD` | Seed 脚本创建/重置的读者演示账号与密码 |
+
+`.env` 已被 `.gitignore` 忽略，切勿提交；`.env.example` 中只保留占位符。
+
+本地数据库脚本默认使用 `D:\myblog-tools\pgsql`、`D:\myblog-pgdata`、`D:\myblog-pg.log`、端口 `5433`，可通过环境变量 `MYBLOG_PG_HOME`、`MYBLOG_PGDATA`、`MYBLOG_PGLOG`、`MYBLOG_PGPORT` 覆盖。
+
+## 常用脚本
+
+| 命令 | 说明 |
+| --- | --- |
+| `npm run dev` | 启动开发服务器（热更新） |
+| `npm run build` | 生产构建 |
+| `npm run start` | 启动生产服务器（需先 build） |
+| `npm run lint` | ESLint 检查 |
+| `npm run typecheck` | TypeScript 类型检查（`tsc --noEmit`） |
+| `npm test` | 运行 Vitest 单元测试 |
+| `npm run test:watch` | 监听模式的单元测试 |
+| `npm run test:e2e` | 运行 Playwright 端到端测试 |
+| `npm run db:start` / `npm run db:stop` | 启动 / 停止本机 PostgreSQL |
+| `npm run db:generate` | 生成 Prisma Client 到 `src/generated/prisma` |
+| `npm run db:deploy` | 应用已有迁移（生产/已有数据库） |
+| `npm run db:migrate` | 开发环境创建并应用新迁移 |
+| `npm run db:push` | 不生成迁移，直接同步 schema（仅原型阶段使用） |
+| `npm run db:seed` | 导入/更新演示数据 |
+| `npm run db:studio` | 打开 Prisma Studio 数据查看器 |
+| `npm run format` / `npm run format:write` | Prettier 检查 / 格式化 |
+
+## 测试与质量
+
+```powershell
+npm run lint        # ESLint
+npm run typecheck   # TypeScript
+npm test            # 7 个测试文件 / 39 条单元测试
+npm run build       # 生产构建
+npm run test:e2e    # 3 个 spec / 11 条 Playwright 端到端测试
+```
+
+- **单元测试**（`tests/unit`）：Sanitize 与 XSS、Zod 校验规则、拼音 Slug 与唯一 Slug、标签与技术栈解析、分页/时间/URL 安全工具、内存限流、文章目录生成。
+- **端到端测试**（`tests/e2e`）：
+  - `public.spec.ts`：首页、文章与分类/标签归档、草稿不可访问、项目技术筛选、站内搜索、关于页、sitemap/robots、后台访问控制；
+  - `interaction.spec.ts`：新读者注册、点赞、收藏、评论待审核、管理员审核公开、前台可见、管理员永久删除评论；
+  - `admin.spec.ts`：管理员富文本新建/预览/发布/搜索/编辑/删除文章，新建/预览/发布/技术筛选/删除项目。
+- **E2E 运行须知**：需要项目已 `npm run build`，且 PostgreSQL 正在运行。Playwright 会复用 `http://127.0.0.1:3000` 上已运行的服务；如果该端口没有服务，会按配置自动执行 `npm run start -- -p 3000`。默认使用系统已安装的 Chrome（`channel: chrome`），可通过 `E2E_BASE_URL`、`PLAYWRIGHT_CHANNEL` 覆盖；使用其它 Chromium 时可执行 `npx playwright install chromium` 并设置 `PLAYWRIGHT_CHANNEL=chromium`。测试数据均带唯一后缀与标记（`@e2e.example.com`、`E2E-测试文章-`、`E2E-测试项目-`、`E2E-COMMENT-`），每个 spec 结束后自动清理。
+
+## 项目结构
+
+```text
+个人博客AI开发/
+├─ prisma/
+│  ├─ schema.prisma              # User / Post / Project / Comment / 举报 / 点赞 / 收藏 / 分类 / 标签 / 设置 / 审计日志
+│  ├─ migrations/                # 初始迁移 + Post.viewCount 迁移
+│  └─ seed.ts                    # 演示数据（幂等 upsert）
+├─ scripts/
+│  ├─ start-db.ps1               # 启动本机 PostgreSQL（幂等）
+│  └─ stop-db.ps1                # 停止本机 PostgreSQL
+├─ public/
+│  ├─ covers/                    # 6 张预设文章/项目封面 SVG
+│  └─ uploads/                   # 本地图片上传预留目录
+├─ docs/screenshots/             # README 使用的页面截图
+├─ src/
+│  ├─ app/
+│  │  ├─ page.tsx                # 首页
+│  │  ├─ blog/                   # 文章列表、分类归档、标签归档、文章详情
+│  │  ├─ projects/               # 项目列表（?tech=）与详情
+│  │  ├─ categories/[slug]/      # 分类归档
+│  │  ├─ tags/[slug]/            # 标签归档
+│  │  ├─ search/                 # 站内搜索
+│  │  ├─ about/                  # 关于页
+│  │  ├─ login/ register/        # 登录、注册
+│  │  ├─ profile/                # 个人中心
+│  │  ├─ dashboard/              # 后台概览、文章、项目、评论、用户、分类标签、设置
+│  │  ├─ actions/                # Server Actions：认证、文章、项目、互动、后台管理
+│  │  ├─ api/                    # /api/auth、/api/preview、/api/posts/[id]/view
+│  │  ├─ sitemap.ts robots.ts    # SEO
+│  │  └─ globals.css             # 主题变量与 .prose-editorial 排版
+│  ├─ components/                # 前台组件、编辑器、后台表单与通用 UI
+│  ├─ lib/                       # db、auth、settings、sanitize、validation、slug、toc、rate-limit 等
+│  ├─ generated/prisma/          # 生成的 Prisma Client（已提交，便于离线启动）
+│  └─ auth.ts
+├─ tests/
+│  ├─ unit/                      # Vitest 单元测试
+│  ├─ e2e/                       # Playwright 端到端测试
+│  └─ stubs/server-only.ts
+├─ .vscode/                      # 扩展推荐、设置、任务、调试配置
+├─ .env.example                  # 环境变量模板
+└─ README.md
+```
+
+## 数据库与迁移
+
+- 数据模型定义在 `prisma/schema.prisma`，Prisma 配置在 `prisma.config.ts`。
+- 迁移目录包含 `20261228000000_init`（初始化全部表）与 `20261228000001_add_post_view_count`（文章阅读量字段）。
+- 本地开发修改 schema 后：`npm run db:migrate -- --name <迁移名>`，再 `npm run db:generate`。
+- 已有数据库升级：`npm run db:deploy`；仅需同步 schema 的原型阶段可使用 `npm run db:push`。
+- 重复运行 `npm run db:seed` 不会产生重复数据，也不会重置已发布文章的阅读量。
+
+## 安全说明
+
+- 密码使用 bcrypt 哈希存储；会话由 Auth.js JWT 管理，Cookie 为 HttpOnly。
+- 所有后台 Server Action 均通过 `requireAdminAction()` 二次校验角色；页面级 `requireAdmin()` 与 `requireAdminAction()` 双重保护。
+- 文章富文本在保存前与展示前均经 `sanitize-html` 白名单净化：移除 `script`/`iframe`/事件属性，阻断 `javascript:`、`data:` 与协议相对链接；外链自动加 `rel="noopener noreferrer nofollow"` 与 `target="_blank"`。
+- 登录失败限制（同一账号 15 分钟内最多 5 次）、评论频率限制（10 分钟内最多 5 条、60 秒内不可重复）、输入长度与格式由 Zod 统一校验。
+- 项目演示/仓库链接、用户填写的图片地址等均校验为 `http(s)` 协议。
+- 速率限制为单进程内存实现，适合本地与单实例部署。
+
+## 部署预留
+
+本项目当前针对 Windows 本地运行配置，但代码本身不依赖本机路径，可按常规 Next.js + PostgreSQL 应用部署：
+
+1. 准备托管 PostgreSQL（如云数据库），将连接串写入生产环境变量 `DATABASE_URL`；
+2. 设置生产域名 `NEXT_PUBLIC_SITE_URL`、强随机 `AUTH_SECRET`、`AUTH_TRUST_HOST=true`，删除或替换演示账号口令；
+3. 在部署环境执行 `npm ci`、`npm run db:deploy`（需要时 `npm run db:seed` 初始化首位管理员）、`npm run build`，再用 `npm run start` 或进程管理器（PM2 / systemd / Docker）运行；也可部署到支持 Next.js App Router 的平台，注意 Server Actions、Prisma adapter-pg 与数据库网络可达性；
+4. 注意：内存限流与内存速率限制在多实例下无法共享，需替换为 Redis 等集中存储；本地图片上传尚未实现，目前封面使用预设 SVG 或外部图片 URL，`public/uploads` 为后续预留。
+
+## VS Code 开发
+
+仓库已包含 `.vscode/` 配置，并已在当前电脑的 VS Code 中安装以下扩展：
+
+- ESLint（`dbaeumer.vscode-eslint`）
+- Prettier（`esbenp.prettier-vscode`）
+- Tailwind CSS IntelliSense（`bradlc.vscode-tailwindcss`）
+- Prisma（`Prisma.prisma`）
+- Playwright Test for VS Code（`ms-playwright.playwright`）
+- Vitest（`vitest.explorer`）
+
+可直接在 VS Code 中按 `F5` 选择「Next.js: 调试服务端」或「Next.js: 全栈调试」，也可从「终端 → 运行任务」执行已配置的数据库启动、开发服务器、单元测试、端到端测试与生产构建任务。
+
+## 已知事项与后续计划
+
+- **Next.js 16 流式渲染**：草稿/不存在内容、未登录访问后台等场景在响应中可能先返回 HTTP 200，再由页面内容呈现 404 或跳转登录页；页面最终内容与跳转是正确的，端到端测试按最终 URL 与页面内容断言。
+- 本地 PostgreSQL 通过 `npm run db:start` 启动，不会开机自启；重启电脑后请先启动数据库再启动站点。
+- 第二阶段可选能力（本版未实现）：邮箱验证、找回密码、第三方登录、RSS/Atom 订阅、本地图片上传与管理、定时发布、更细的访问统计与编辑器增强。
+- 演示图片与内容均为演示用途，可在后台直接编辑替换。
+
+## 参考
+
+- [Next.js 文档](https://nextjs.org/docs)
+- [Prisma 文档](https://www.prisma.io/docs)
+- [Auth.js 文档](https://authjs.dev)
+- [TipTap 文档](https://tiptap.dev/docs)
+- [Tailwind CSS 文档](https://tailwindcss.com/docs)
