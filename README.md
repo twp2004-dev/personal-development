@@ -272,3 +272,7 @@ npm run test:e2e    # 3 个 spec / 11 条 Playwright 端到端测试
 - [Auth.js 文档](https://authjs.dev)
 - [TipTap 文档](https://tiptap.dev/docs)
 - [Tailwind CSS 文档](https://tailwindcss.com/docs)
+
+## 许可证
+
+本项目采用仓库根目录中的 [Apache License 2.0](LICENSE) 许可协议。
