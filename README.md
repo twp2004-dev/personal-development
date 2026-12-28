@@ -265,6 +265,29 @@ npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
 3. 在部署环境执行 `npm ci`、`npm run db:deploy`（需要时 `npm run db:seed` 初始化首位管理员）、`npm run build`，再用 `npm run start` 或进程管理器（PM2 / systemd / Docker）运行；也可部署到支持 Next.js App Router 的平台，注意 Server Actions、Prisma adapter-pg 与数据库网络可达性；
 4. 注意：内存限流与内存速率限制在多实例下无法共享，需替换为 Redis 等集中存储；本地图片上传尚未实现，目前封面使用预设 SVG 或外部图片 URL，`public/uploads` 为后续预留。
 
+## 版本号与发布规范
+
+> 以下规则由项目所有者指定，后续每次向 GitHub 推送都应遵守；同样写在 `AGENTS.md` 中供协作者与 AI 开发者读取。
+
+- **小改动**：每次推送前将版本递增一个次版本号，例如 `v1.0`（`1.0.0`）→ `v1.1`（`1.1.0`）→ `v1.2`（`1.2.0`）。`package.json` 与 `package-lock.json` 保持 `1.x.0`，Git 标签使用 `v1.x`。
+- **大改动**：由项目所有者亲自命名版本号。开发者先完成代码与提交，不自行定新的版本号或打标签，再向项目所有者确认版本号后发布。
+- 小改动发布流程：
+
+  ```powershell
+  npm version minor --no-git-tag-version   # 例如 1.0.0 -> 1.1.0
+  npm run lint; npm run typecheck; npm test; npm run build
+  git add -A; git commit -m "chore: 发布 v1.1（版本号 1.1.0）"
+  git tag -a v1.1 -m "杨桃coding v1.1 发布说明"
+  git push origin main --follow-tags
+  ```
+
+- 版本记录：
+
+  | 版本 | 标签 | 摘要 |
+  | --- | --- | --- |
+  | 1.0.0 | `v1.0` | 墨与码个人博客第一版 |
+  | 1.1.0 | `v1.1` | 杨桃coding 品牌更新与修复；迁移到 PostgreSQL 18.7 Windows 自动启动服务 |
+
 ## VS Code 开发
 
 仓库已包含 `.vscode/` 配置，并已在当前电脑的 VS Code 中安装以下扩展：

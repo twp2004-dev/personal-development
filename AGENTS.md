@@ -15,3 +15,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:release-version-policy -->
+
+## 版本号与发布约定（项目所有者指定）
+
+- 每次**小改动**推送 GitHub 前，必须把版本号向上递增一个次版本：`1.0.0`（`v1.0`）→ `1.1.0`（`v1.1`）→ `1.2.0`（`v1.2`）……标签使用去掉 `.0` 的形式（`v1.1`、`v1.2`）。不要在项目所有者要求之前跳过一次小版本，也不要一次小改动跳多个版本。
+- 操作步骤：`npm version minor --no-git-tag-version`（同步更新 `package.json` 与 `package-lock.json`）→ 修改/测试/构建 → 提交 → `git tag -a v1.x -m "发布说明"` → `git push origin main --follow-tags`（本机推送需要时设置 `HTTPS_PROXY=http://127.0.0.1:7892`）。
+- **大改动由项目所有者亲自命名版本号**：遇到新功能模块、架构调整、设计改版、数据库/依赖大版本升级等大改动时，不自行决定新的版本号或打标签；先完成并提交代码，然后向项目所有者询问本次版本号，再按其命名更新版本、打标签并推送。
+- 每次发版后在本节下方记录：版本号、标签、日期、摘要。
+
+### 版本记录
+
+| 版本 | 标签 | 日期 | 摘要 |
+| --- | --- | --- | --- |
+| 1.0.0 | `v1.0` | 2026-12-28 | 墨与码个人博客第一版 |
+| 1.1.0 | `v1.1` | 2026-12-28 | 更名杨桃coding、新品牌标识与登录/注册修复；迁移到 PostgreSQL 18.7 Windows 自动启动服务 |
+
+<!-- END:release-version-policy -->
