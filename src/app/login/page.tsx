@@ -8,7 +8,7 @@ import { firstParam } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "登录",
-  description: "登录墨与码，参与文章讨论、喜欢与收藏内容。",
+  description: "登录杨桃coding，参与文章讨论、喜欢与收藏内容。",
   alternates: { canonical: "/login" },
   robots: { index: false, follow: true },
 };

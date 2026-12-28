@@ -135,6 +135,7 @@ export const settingsSchema = z.object({
   authorLocation: z.string().trim().max(50, "所在地最多 50 个字符").optional().default(""),
   aboutContent: z.string().trim().max(8000, "关于页内容最多 8000 个字符").optional().default(""),
   email: z.union([z.literal(""), z.string().trim().email("请输入有效的邮箱地址")]).optional().default(""),
+  emailSecondary: z.union([z.literal(""), z.string().trim().email("请输入有效的备用邮箱地址")]).optional().default(""),
   githubUrl: optionalHttpUrl,
   twitterUrl: optionalHttpUrl,
   footerText: z.string().trim().max(160, "页脚文案最多 160 个字符").optional().default(""),

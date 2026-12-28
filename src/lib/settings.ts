@@ -3,7 +3,7 @@ import { cache } from "react";
 import { prisma } from "@/lib/db";
 
 export const DEFAULT_SETTINGS = {
-  siteName: "墨与码",
+  siteName: "杨桃coding",
   tagline: "写代码，也写生活。",
   siteDescription: "一个独立开发者的个人博客：记录工程实践、审美思考与正在构建的小产品。",
   heroKicker: "独立开发者的思考与作品",
@@ -14,10 +14,11 @@ export const DEFAULT_SETTINGS = {
   authorLocation: "中国 · 远程",
   aboutContent:
     "你好，我是林墨，一名独立开发者。\n\n我写这个博客，是为了把那些做完就忘的项目重新讲清楚，也把读过的书、踩过的坑和偶尔闪现的念头留在这里。\n\n我关心的问题是：如何把复杂的技术做成简单的体验？一个人能做出怎样的产品？以及，在效率至上的时代，我们是否还愿意慢下来写好一段文字。\n\n如果你对这里的内容感兴趣，欢迎在文章下留言，或者给我写信。",
-  email: "hello@example.com",
-  githubUrl: "https://github.com/",
+  email: "2162603266@qq.com",
+  emailSecondary: "tianweiping052@gmail.com",
+  githubUrl: "https://github.com/twp2004-dev",
   twitterUrl: "",
-  footerText: "© 2026 墨与码 · 用文字记录，用代码实现。",
+  footerText: "© 2026 杨桃coding · 用文字记录，用代码实现。",
 } as const;
 
 export type SiteSettings = Record<keyof typeof DEFAULT_SETTINGS, string>;

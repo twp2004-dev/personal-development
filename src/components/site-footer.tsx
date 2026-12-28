@@ -1,28 +1,36 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubIcon } from "@/components/github-icon";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandMark, BrandName } from "@/components/brand-mark";
+import { QQIcon, WeChatIcon } from "@/components/social-icons";
 import type { SiteSettings } from "@/lib/settings";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
+  const emails = [settings.email, settings.emailSecondary].map((value) => value.trim()).filter(Boolean);
   return (
     <footer className="mt-24 bg-ink text-paper">
       <div className="wrap py-14 sm:py-16">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <BrandMark className="shadow-[3px_3px_0_0_var(--paper)]" />
-              <span className="font-serif text-2xl font-bold tracking-tight">{settings.siteName}</span>
+              <BrandMark />
+              <BrandName name={settings.siteName} className="text-2xl" accentClassName="text-[#f3bf4d] dark:text-[#9a3a22]" />
             </div>
             <p className="mt-5 max-w-sm text-sm leading-7 text-paper/65">{settings.siteDescription}</p>
-            {settings.email && (
-              <a
-                href={`mailto:${settings.email}`}
-                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-paper/90 transition-colors hover:text-accent"
-              >
-                <Mail className="h-4 w-4" />
-                {settings.email}
-              </a>
+            {emails.length > 0 && (
+              <ul className="mt-6 space-y-2.5">
+                {emails.map((email) => (
+                  <li key={email}>
+                    <a
+                      href={`mailto:${email}`}
+                      className="inline-flex items-center gap-2.5 text-sm font-medium text-paper/90 transition-colors hover:text-paper dark:hover:text-[#9a3a22]"
+                    >
+                      <Mail className="h-4 w-4 shrink-0" />
+                      <span className="break-all">{email}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
 
@@ -47,6 +55,16 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <div className="col-span-2 sm:col-span-1">
               <h3 className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-paper/40">保持联络</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <span className="inline-flex items-center gap-2 text-paper/75" title="微信 · 可通过邮件联系">
+                    <WeChatIcon className="h-[18px] w-[18px]" /> 微信
+                  </span>
+                </li>
+                <li>
+                  <span className="inline-flex items-center gap-2 text-paper/75" title="QQ · 可通过邮件联系">
+                    <QQIcon className="h-[18px] w-[18px]" /> QQ
+                  </span>
+                </li>
                 {settings.githubUrl && (
                   <li>
                     <a href={settings.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-paper/75 transition-colors hover:text-paper">

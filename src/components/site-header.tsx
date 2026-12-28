@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { LayoutDashboard, LogOut, Menu, Moon, Search, Sun, UserRound, X } from "lucide-react";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandMark, BrandName } from "@/components/brand-mark";
 import { buttonClasses } from "@/components/ui/button";
 import { cn, initials } from "@/lib/utils";
 import { logoutAction } from "@/app/actions/auth";
@@ -40,9 +40,10 @@ export function SiteHeader({ user, siteName }: { user: HeaderUser; siteName: str
         <Link href="/" className="group flex items-center gap-3" aria-label={`${siteName} 首页`}>
           <BrandMark className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           <span className="flex flex-col leading-none">
-            <span className="font-serif text-[1.32rem] font-bold tracking-tight text-ink">{siteName}</span>
-            <span className="mt-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-ink-faint">
-              Notes &amp; Code
+            <BrandName name={siteName} className="text-[1.32rem] text-ink" />
+            <span className="mt-1.5 flex items-center gap-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+              <span aria-hidden="true" className="text-accent">&gt;_</span>
+              <span>starfruit<span className="mx-0.5 opacity-50">/</span>coding</span>
             </span>
           </span>
         </Link>

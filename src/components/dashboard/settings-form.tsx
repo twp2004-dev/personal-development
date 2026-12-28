@@ -109,19 +109,24 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
 
       <section className="rounded-xl border border-line bg-paper-raised p-5 sm:p-6">
         <h2 className="font-serif text-xl font-bold text-ink">联系方式与社交链接</h2>
-        <p className="mt-1 text-sm text-ink-soft">留空的链接不会在前台显示。链接必须是以 http:// 或 https:// 开头的完整地址。</p>
+        <p className="mt-1 text-sm text-ink-soft">两个邮箱会上下排列显示在页脚；留空的邮箱或链接不会在前台显示。链接必须是以 http:// 或 https:// 开头的完整地址。</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="setting-email" className="field-label">联系邮箱（可选）</label>
-            <input id="setting-email" name="email" type="email" defaultValue={valueOf("email")} maxLength={254} placeholder="hello@example.com" className="field-input" aria-invalid={Boolean(errors.email) || undefined} />
+            <label htmlFor="setting-email" className="field-label">主联系邮箱（可选）</label>
+            <input id="setting-email" name="email" type="email" defaultValue={valueOf("email")} maxLength={254} placeholder="you@example.com" className="field-input" aria-invalid={Boolean(errors.email) || undefined} />
             {errorFor("email")}
+          </div>
+          <div>
+            <label htmlFor="setting-emailSecondary" className="field-label">备用联系邮箱（可选）</label>
+            <input id="setting-emailSecondary" name="emailSecondary" type="email" defaultValue={valueOf("emailSecondary")} maxLength={254} placeholder="another@example.com" className="field-input" aria-invalid={Boolean(errors.emailSecondary) || undefined} />
+            {errorFor("emailSecondary")}
           </div>
           <div>
             <label htmlFor="setting-githubUrl" className="field-label">GitHub 地址（可选）</label>
             <input id="setting-githubUrl" name="githubUrl" type="url" defaultValue={valueOf("githubUrl")} maxLength={500} placeholder="https://github.com/your-name" className="field-input" aria-invalid={Boolean(errors.githubUrl) || undefined} />
             {errorFor("githubUrl")}
           </div>
-          <div className="sm:col-span-2">
+          <div>
             <label htmlFor="setting-twitterUrl" className="field-label">Twitter / X 地址（可选）</label>
             <input id="setting-twitterUrl" name="twitterUrl" type="url" defaultValue={valueOf("twitterUrl")} maxLength={500} placeholder="https://x.com/your-name" className="field-input" aria-invalid={Boolean(errors.twitterUrl) || undefined} />
             {errorFor("twitterUrl")}

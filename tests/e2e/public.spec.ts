@@ -5,7 +5,7 @@ test.describe("公开站点", () => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("/");
-    await expect(page).toHaveTitle(/墨与码/);
+    await expect(page).toHaveTitle(/杨桃coding/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("在代码与生活之间");
     await expect(page.getByRole("navigation", { name: "主导航" })).toContainText("文章");
     await expect(page.getByText("最近写下的")).toBeVisible();

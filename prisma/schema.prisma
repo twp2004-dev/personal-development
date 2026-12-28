@@ -1,4 +1,4 @@
-// Prisma schema for 「墨与码」个人博客
+// Prisma schema for 「杨桃coding」个人博客
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"

@@ -64,7 +64,7 @@ export default async function AboutPage() {
           <div className="relative mx-auto w-full max-w-sm">
             <div aria-hidden="true" className="absolute -left-3 -top-3 h-full w-full rounded-3xl border border-line bg-paper-deep" />
             <div className="relative overflow-hidden rounded-3xl border border-ink/10 bg-ink p-8 text-paper">
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-6 select-none font-serif text-[13rem] font-black leading-none text-paper/[0.06]">墨</div>
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-14 -right-4 select-none font-mono text-[10rem] font-black leading-none tracking-[-0.16em] text-paper/[0.07]">&lt;/&gt;</div>
               <div className="relative flex items-center justify-between">
                 <span className="font-serif text-5xl font-bold tracking-tight">{initials(settings.authorName)}</span>
                 <span className="rounded-full border border-paper/20 px-3 py-1 text-[0.68rem] tracking-[0.12em] text-paper/60">个人博客</span>

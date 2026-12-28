@@ -197,16 +197,20 @@ button:disabled {
   color: var(--ink-soft);
 }
 
-.field-input {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--paper-raised);
-  color: var(--ink);
-  padding: 0.68rem 0.85rem;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+/* 基础样式放进 components 层：这样 pl-10 / pr-11 等 Tailwind 工具类才能覆盖内边距，
+   给左侧字段图标和右侧密码可见性按钮留出空间，不再与占位文字重叠。 */
+@layer components {
+  .field-input {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper-raised);
+    color: var(--ink);
+    padding: 0.68rem 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
 }
 
 .field-input::placeholder {

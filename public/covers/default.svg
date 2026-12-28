@@ -8,8 +8,8 @@
   <path d="M0 560 Q300 440 600 560 T1200 540 V675 H0Z" fill="#2f4a3e"/>
   <path d="M0 590 Q300 500 600 590 T1200 580 V675 H0Z" fill="#1d2a24" opacity=".55"/>
   <g fill="none" stroke="#1b1a17" stroke-opacity=".18" stroke-width="1"><path d="M80 90h300M80 130h180M820 90h300M820 130h200"/></g>
-  <text x="80" y="330" font-family="Georgia, 'Songti SC', serif" font-size="118" font-weight="700" fill="#1b1a17">墨与码</text>
-  <text x="86" y="392" font-family="'Segoe UI', sans-serif" font-size="22" letter-spacing="10" fill="#6c6454">NOTES &amp; CODE</text>
-  <rect x="86" y="430" width="84" height="5" fill="#b4452b"/>
+  <text x="80" y="322" font-family="Georgia, 'Songti SC', 'Noto Serif SC', serif" font-size="96" font-weight="700" fill="#1b1a17">杨桃<tspan font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="84" font-weight="700" fill="#b4452b" dx="8">coding</tspan></text>
+  <text x="86" y="386" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" letter-spacing="8" fill="#6c6454">STARFRUIT / CODING</text>
+  <rect x="86" y="424" width="84" height="5" fill="#b4452b"/>
   <text x="1120" y="630" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="18" letter-spacing="5" fill="#f2eadb" opacity=".8">ESSAYS / 2026</text>
 </svg>

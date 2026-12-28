@@ -8,7 +8,7 @@ import { firstParam } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "注册",
-  description: "注册读者账号，参与墨与码的讨论。",
+  description: "注册读者账号，参与杨桃coding的讨论。",
   alternates: { canonical: "/register" },
   robots: { index: false, follow: true },
 };

@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Bookmark, Code2, Mail, PenLine, Sparkles, Use
 import { prisma } from "@/lib/db";
 import { getSiteSettings } from "@/lib/settings";
 import { PostCard, type PostCardData } from "@/components/post-card";
+import { BrandMark } from "@/components/brand-mark";
 import { ProjectCard } from "@/components/project-card";
 import { buttonClasses } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/feedback";
@@ -58,8 +59,8 @@ export default async function HomePage() {
     <>
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 hidden select-none font-serif text-[26rem] font-black leading-none text-ink/[0.035] xl:block">
-          墨
+        <div aria-hidden="true" className="pointer-events-none absolute -right-28 top-4 hidden select-none font-mono text-[22rem] font-black leading-none tracking-[-0.16em] text-ink/[0.04] xl:block">
+          &lt;/&gt;
         </div>
         <div className="wrap relative grid items-center gap-14 pb-16 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-20">
           <div className="lg:col-span-7">
@@ -151,8 +152,8 @@ export default async function HomePage() {
                 <p className="mt-3 text-sm leading-7 text-ink-soft">站点内容尚未初始化。管理员可以登录后台发布文章与项目；若刚完成部署，请运行种子脚本导入示例内容。</p>
               </div>
             )}
-            <div aria-hidden="true" className="absolute -bottom-5 -left-5 hidden h-20 w-20 items-center justify-center rounded-full bg-accent font-serif text-2xl font-bold text-accent-ink shadow-lg sm:flex">
-              墨
+            <div aria-hidden="true" className="absolute -bottom-5 -left-5 hidden h-20 w-20 items-center justify-center rounded-full bg-ink shadow-lg sm:flex">
+              <BrandMark className="h-20 w-20 rounded-full" />
             </div>
           </div>
         </div>
