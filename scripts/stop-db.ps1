@@ -1,22 +1,31 @@
-# Stops the local PostgreSQL instance used by this blog (Windows PowerShell).
-param([string]$Mode = "fast")
+# Stops the PostgreSQL 18.7 Windows service used by this blog (Windows PowerShell).
+# The service is installed to start automatically; override the service name with MYBLOG_PG_SERVICE.
+param([string]$ServiceName = "")
 $ErrorActionPreference = "Stop"
-$pgHome = if ($env:MYBLOG_PG_HOME) { $env:MYBLOG_PG_HOME } else { "D:\myblog-tools\pgsql" }
-$dataDir = if ($env:MYBLOG_PGDATA) { $env:MYBLOG_PGDATA } else { "D:\myblog-pgdata" }
-$pgCtl = Join-Path $pgHome "bin\pg_ctl.exe"
-if (-not (Test-Path -LiteralPath $pgCtl)) {
-  Write-Error "pg_ctl.exe was not found at $pgCtl. Set MYBLOG_PG_HOME first."
+if ([string]::IsNullOrWhiteSpace($ServiceName)) {
+  if ($env:MYBLOG_PG_SERVICE) { $ServiceName = $env:MYBLOG_PG_SERVICE } else { $ServiceName = "postgresql-x64-18" }
+}
+$svc = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
+if (-not $svc) {
+  [Console]::Error.WriteLine("Windows service '$ServiceName' was not found. Set MYBLOG_PG_SERVICE to your service name if you renamed it.")
   exit 1
 }
-if (-not (Test-Path -LiteralPath (Join-Path $dataDir "PG_VERSION"))) {
-  Write-Error "No PostgreSQL cluster was found at $dataDir. Set MYBLOG_PGDATA first."
-  exit 1
-}
-& $pgCtl -D $dataDir status *> $null
-if ($LASTEXITCODE -ne 0) {
-  Write-Output "PostgreSQL is not running."
+if ($svc.Status -eq [System.ServiceProcess.ServiceControllerStatus]::Stopped) {
+  Write-Output "PostgreSQL service '$ServiceName' is already stopped."
   exit 0
 }
-& $pgCtl -D $dataDir -m $Mode -w -t 60 stop
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-Write-Output "PostgreSQL stopped."
+try {
+  Stop-Service -Name $ServiceName -Force
+  $deadline = (Get-Date).AddSeconds(60)
+  $svc.Refresh()
+  while ($svc.Status -ne [System.ServiceProcess.ServiceControllerStatus]::Stopped -and (Get-Date) -lt $deadline) {
+    Start-Sleep -Milliseconds 500
+    $svc.Refresh()
+  }
+  if ($svc.Status -ne [System.ServiceProcess.ServiceControllerStatus]::Stopped) { throw "Timed out waiting for the service to stop." }
+} catch {
+  [Console]::Error.WriteLine("Could not stop PostgreSQL service '$ServiceName': $($_.Exception.Message)")
+  [Console]::Error.WriteLine("If access is denied, run PowerShell as Administrator, or stop the service from services.msc.")
+  exit 1
+}
+Write-Output "PostgreSQL service '$ServiceName' stopped."

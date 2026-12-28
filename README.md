@@ -54,7 +54,7 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Prisma 7 · PostgreSQL
 | --- | --- |
 | 框架 | Next.js 16.5.3（App Router、Turbopack、Server Actions）、React 19.3.1、TypeScript 5 |
 | 样式与 UI | Tailwind CSS 4.3.3、Noto Serif SC 中文字体、lucide-react 图标、next-themes 深色模式 |
-| 数据库 | PostgreSQL 18.7（本地端口 5433）、Prisma 7.10.1（driver adapter：@prisma/adapter-pg） |
+| 数据库 | PostgreSQL 18.7（Windows 服务，端口 5432）、Prisma 7.10.1（driver adapter：@prisma/adapter-pg） |
 | 认证 | Auth.js / NextAuth v5 beta（Credentials + JWT）、bcryptjs |
 | 编辑器 | TipTap 3.35.3（StarterKit、Image、Placeholder） |
 | 校验与安全 | Zod 4、sanitize-html、server-only |
@@ -67,7 +67,8 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Prisma 7 · PostgreSQL
 
 - Windows 10/11 + PowerShell（数据库脚本为 PowerShell 编写）
 - Node.js（建议 22 LTS 及以上）与 npm
-- PostgreSQL：本机便携版位于 `D:\myblog-tools\pgsql`，数据目录 `D:\myblog-pgdata`，端口 `5433`，日志 `D:\myblog-pg.log`
+- PostgreSQL 18.7：通过官方 EDB 安装包装在 `D:\PostgreSQL\18`，数据目录 `D:\PostgreSQL\18\data`，端口 `5432`，Windows 服务名 `postgresql-x64-18`（启动类型：自动）
+- 数据库客户端：随安装包安装的 pgAdmin 4 位于 `D:\PostgreSQL\18\pgAdmin 4\runtime\pgAdmin4.exe`（也可从开始菜单打开）
 
 > 当前这台电脑已经完成依赖安装、数据库初始化、演示数据导入和生产构建，可直接按下方「当前电脑直接启动」运行。
 
@@ -75,7 +76,7 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Prisma 7 · PostgreSQL
 
 ```powershell
 cd D:\个人博客AI开发
-npm run db:start   # 启动本地 PostgreSQL（已在运行时自动跳过）
+npm run db:start   # 可选：检查并启动 PostgreSQL 服务（已运行时自动跳过）
 npm run dev        # 开发模式，http://localhost:3000
 ```
 
@@ -86,7 +87,27 @@ npm run build
 npm run start      # http://localhost:3000
 ```
 
-数据库是一个便携版 PostgreSQL 进程，不是 Windows 系统服务：**电脑重启后需先执行 `npm run db:start`**。停止数据库使用 `npm run db:stop`。
+PostgreSQL 18.7 已安装为 Windows 系统服务 `postgresql-x64-18`，启动类型为「自动」：**开机后数据库会自动启动，不需要每次手动运行 `npm run db:start`**。`npm run db:start` 现在只是可选的检查/启动脚本（服务已在运行时直接跳过）；需要手动停止或启动数据库时使用 `npm run db:stop` / `npm run db:start`，若提示权限不足，请在「以管理员身份运行」的 PowerShell 中执行，或在 Windows「服务」管理器中操作 `postgresql-x64-18`。
+
+迁移前备份保存在 `D:\myblog-backups\pre-install-20261228`（含 `my_blog_final.dump`）。旧便携版程序 `D:\myblog-tools\pgsql` 与旧数据 `D:\myblog-pgdata` 仅保留作离线备份（端口 `5433` 的旧服务已停止），站点与 Prisma 只连接新的 Windows 服务 `127.0.0.1:5432`。
+
+### 数据库客户端
+
+本机已随 PostgreSQL 安装包装好 **pgAdmin 4**，无需额外下载即可使用：从开始菜单搜索「pgAdmin 4」，或运行 `D:\PostgreSQL\18\pgAdmin 4\runtime\pgAdmin4.exe`。首次打开需设置一个主密码（仅用于加密保存数据库密码）。连接参数：
+
+| 项目 | 值 |
+| --- | --- |
+| 主机 | `127.0.0.1` |
+| 端口 | `5432` |
+| 数据库 | `my_blog` |
+| 用户名 | `postgres` |
+| 密码 | 本机 `.env` 中 `DATABASE_URL` 里 `postgres:` 后面的密码（不要提交或分享 `.env`） |
+
+如果更喜欢独立的图形客户端，可以自行下载：
+
+- [Navicat Premium Lite](https://www.navicat.com.cn/products/navicat-premium-lite)：免费精简版，支持 PostgreSQL；
+- [DBeaver Community](https://dbeaver.io/download/)：免费开源、跨平台，支持 PostgreSQL 及其他数据库；
+- [DataGrip](https://www.jetbrains.com/zh-cn/datagrip/)：JetBrains 的商业客户端，提供试用。
 
 ### 演示账号
 
@@ -100,14 +121,13 @@ npm run start      # http://localhost:3000
 
 ### 从零搭建（配置新环境）
 
-1. 准备 PostgreSQL 18 实例并创建数据库 `my_blog`。便携版可放在纯英文路径（本机为 `D:\myblog-tools\pgsql`），数据目录也不要包含中文路径（本机为 `D:\myblog-pgdata`）：
+1. 安装 PostgreSQL 18.7 并创建数据库 `my_blog`。本机通过 EDB 官方 Windows 安装包 `postgresql-18.7-4-windows-x64.exe` 安装到 `D:\PostgreSQL\18`（数据目录 `D:\PostgreSQL\18\data`，端口 `5432`，Windows 服务 `postgresql-x64-18`，启动类型自动），安装时设置了 `postgres` 超级用户密码。安装完成后确认服务已启动，再创建 UTF-8 数据库：
 
    ```powershell
-   # 仅首次初始化数据目录时需要（示例口令认证方式）
-   & D:\myblog-tools\pgsql\bin\initdb.exe -D D:\myblog-pgdata -U postgres -A scram-sha-256 --encoding=UTF8 --locale=C
-   npm run db:start
-   & D:\myblog-tools\pgsql\bin\createdb.exe -h 127.0.0.1 -p 5433 -U postgres my_blog
+   & D:\PostgreSQL\18\bin\createdb.exe -h 127.0.0.1 -p 5432 -U postgres -E UTF8 -T template0 my_blog
    ```
+
+   安装包可从 [EDB 官方下载页](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads) 获取（本机安装包 SHA-256 校验文件保存在 `D:\myblog-tools\downloads\postgresql-18.7-4-windows-x64.exe.sha256`，Authenticode 签名者为 EnterpriseDB Corporation）。
 
    已有其它 PostgreSQL 实例时无需使用脚本，只需把连接串填入 `.env` 的 `DATABASE_URL`。
 2. 安装依赖：`npm install`
@@ -126,7 +146,7 @@ npm run start      # http://localhost:3000
 
 | 变量 | 说明 |
 | --- | --- |
-| `DATABASE_URL` | PostgreSQL 连接串，本机为 `postgresql://postgres:<密码>@127.0.0.1:5433/my_blog?schema=public` |
+| `DATABASE_URL` | PostgreSQL 连接串，本机为 `postgresql://postgres:<密码>@127.0.0.1:5432/my_blog?schema=public` |
 | `AUTH_SECRET` | Auth.js 会话签名密钥，至少 32 字节随机字符串（如 `openssl rand -base64 32`） |
 | `AUTH_TRUST_HOST` | 本地或自托管环境设为 `true` |
 | `NEXT_PUBLIC_SITE_URL` | 站点公开地址，用于 canonical、sitemap、Open Graph；本机为 `http://localhost:3000` |
@@ -135,7 +155,7 @@ npm run start      # http://localhost:3000
 
 `.env` 已被 `.gitignore` 忽略，切勿提交；`.env.example` 中只保留占位符。
 
-本地数据库脚本默认使用 `D:\myblog-tools\pgsql`、`D:\myblog-pgdata`、`D:\myblog-pg.log`、端口 `5433`，可通过环境变量 `MYBLOG_PG_HOME`、`MYBLOG_PGDATA`、`MYBLOG_PGLOG`、`MYBLOG_PGPORT` 覆盖。
+本地数据库以 Windows 服务 `postgresql-x64-18` 运行（端口 `5432`，数据目录 `D:\PostgreSQL\18\data`）。`npm run db:start` / `npm run db:stop` 默认控制该服务，可通过环境变量 `MYBLOG_PG_SERVICE` 覆盖服务名。
 
 ## 常用脚本
 
@@ -149,7 +169,7 @@ npm run start      # http://localhost:3000
 | `npm test` | 运行 Vitest 单元测试 |
 | `npm run test:watch` | 监听模式的单元测试 |
 | `npm run test:e2e` | 运行 Playwright 端到端测试 |
-| `npm run db:start` / `npm run db:stop` | 启动 / 停止本机 PostgreSQL |
+| `npm run db:start` / `npm run db:stop` | 启动 / 停止本机 PostgreSQL Windows 服务（`postgresql-x64-18`） |
 | `npm run db:generate` | 生成 Prisma Client 到 `src/generated/prisma` |
 | `npm run db:deploy` | 应用已有迁移（生产/已有数据库） |
 | `npm run db:migrate` | 开发环境创建并应用新迁移 |
@@ -165,7 +185,7 @@ npm run lint        # ESLint
 npm run typecheck   # TypeScript
 npm test            # 7 个测试文件 / 39 条单元测试
 npm run build       # 生产构建
-npm run test:e2e    # 3 个 spec / 11 条 Playwright 端到端测试
+npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
 ```
 
 - **单元测试**（`tests/unit`）：Sanitize 与 XSS、Zod 校验规则、拼音 Slug 与唯一 Slug、标签与技术栈解析、分页/时间/URL 安全工具、内存限流、文章目录生成。
@@ -261,7 +281,7 @@ npm run test:e2e    # 3 个 spec / 11 条 Playwright 端到端测试
 ## 已知事项与后续计划
 
 - **Next.js 16 流式渲染**：草稿/不存在内容、未登录访问后台等场景在响应中可能先返回 HTTP 200，再由页面内容呈现 404 或跳转登录页；页面最终内容与跳转是正确的，端到端测试按最终 URL 与页面内容断言。
-- 本地 PostgreSQL 通过 `npm run db:start` 启动，不会开机自启；重启电脑后请先启动数据库再启动站点。
+- 本地 PostgreSQL 18.7 已注册为 Windows 自动启动服务 `postgresql-x64-18`，无需每次手动启动数据库；若在「服务」中手动停止了它，可运行 `npm run db:start`（需要时用管理员 PowerShell）或在「服务」管理器中重新启动。
 - 第二阶段可选能力（本版未实现）：邮箱验证、找回密码、第三方登录、RSS/Atom 订阅、本地图片上传与管理、定时发布、更细的访问统计与编辑器增强。
 - 演示图片与内容均为演示用途，可在后台直接编辑替换。
 
