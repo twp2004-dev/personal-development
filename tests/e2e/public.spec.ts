@@ -6,7 +6,10 @@ test.describe("公开站点", () => {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("/");
     await expect(page).toHaveTitle(/杨桃coding/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("在代码与生活之间");
+    // 首页主标题可在后台「站点设置」中修改，这里只断言标题存在且非空。
+    const heroTitle = page.getByRole("heading", { level: 1 }).first();
+    await expect(heroTitle).toBeVisible();
+    await expect(heroTitle).not.toHaveText("");
     await expect(page.getByRole("navigation", { name: "主导航" })).toContainText("文章");
     await expect(page.getByText("最近写下的")).toBeVisible();
     await expect(page.getByRole("heading", { name: "把想法做成作品" })).toBeVisible();
