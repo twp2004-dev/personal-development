@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PenLine, Search, X } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { PostRow } from "@/components/post-row";
-import { BreadcrumbPager } from "@/components/breadcrumb-pager";
+import { SitePager } from "@/components/site-pager";
 import { EmptyState } from "@/components/ui/feedback";
 import { firstParam, pageRange, parsePage } from "@/lib/utils";
 
@@ -110,15 +110,7 @@ export default async function BlogPage({
                 ))}
               </div>
               <div className="mt-8">
-                <BreadcrumbPager
-                  crumbs={[{ label: "首页", href: "/" }, { label: "文章列表", href: "/blog" }, { label: activeCategory?.name ?? (activeTag ? `#${activeTag.name}` : "全部文章") }]}
-                  label={activeCategory?.name ?? (activeTag ? `#${activeTag.name}` : "全部文章")}
-                  page={page}
-                  total={total}
-                  pageSize={PAGE_SIZE}
-                  basePath="/blog"
-                  query={filterQuery}
-                />
+                <SitePager page={page} total={total} pageSize={PAGE_SIZE} basePath="/blog" query={filterQuery} />
               </div>
             </>
           ) : (

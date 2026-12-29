@@ -32,5 +32,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 | 1.0.0 | `v1.0` | 2026-12-28 | 墨与码个人博客第一版 |
 | 1.1.0 | `v1.1` | 2026-12-28 | 更名杨桃coding、新品牌标识与登录/注册修复；迁移到 PostgreSQL 18.7 Windows 自动启动服务 |
 | 1.2.0 | `v1.2` | 2026-12-29 | 玻璃质感 · 柔光底界面改版；CSDN 式文章行列表与面包屑分页；个人主页最近阅读/点赞/评论；独立资料编辑页与本地头像/封面图片上传 |
+| 1.3.0 | `v1.3` | 2026-12-29 | 恢复浅蓝 + 白主题；极简页码分页（仅页码与上下页箭头）；优化滚动性能（仅顶栏一处背景模糊） |
 
 <!-- END:release-version-policy -->

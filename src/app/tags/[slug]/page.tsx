@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Hash } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { PostRow } from "@/components/post-row";
-import { BreadcrumbPager } from "@/components/breadcrumb-pager";
+import { SitePager } from "@/components/site-pager";
 import { EmptyState } from "@/components/ui/feedback";
 import { firstParam, pageRange, parsePage } from "@/lib/utils";
 
@@ -62,14 +62,7 @@ export default async function TagPage({ params, searchParams }: Props) {
               ))}
             </div>
             <div className="mt-8">
-              <BreadcrumbPager
-                crumbs={[{ label: "首页", href: "/" }, { label: "文章列表", href: "/blog" }, { label: `#${tag.name}` }]}
-                label={`标签 · #${tag.name}`}
-                page={page}
-                total={total}
-                pageSize={PAGE_SIZE}
-                basePath={`/tags/${tag.slug}`}
-              />
+              <SitePager page={page} total={total} pageSize={PAGE_SIZE} basePath={`/tags/${tag.slug}`} />
             </div>
           </>
         ) : (

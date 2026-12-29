@@ -6,7 +6,7 @@ import { getSiteSettings } from "@/lib/settings";
 import { ProjectCard } from "@/components/project-card";
 import { EmptyState } from "@/components/ui/feedback";
 import { firstParam, isSafeHttpUrl, pageRange, parsePage } from "@/lib/utils";
-import { BreadcrumbPager } from "@/components/breadcrumb-pager";
+import { SitePager } from "@/components/site-pager";
 
 const PAGE_SIZE = 4;
 
@@ -97,22 +97,12 @@ export default async function ProjectsPage({ searchParams }: Props) {
         )}
         {projects.length > 0 && (
           <div className="mt-10">
-            <BreadcrumbPager
-              crumbs={[{ label: "首页", href: "/" }, { label: "项目作品", href: "/projects" }, ...(tech ? [{ label: `技术 · ${tech}`, href: `/projects?tech=${encodeURIComponent(tech)}` }] : [])]}
-              label={tech ? `技术 · ${tech}` : "项目作品"}
-              page={page}
-              total={total}
-              pageSize={PAGE_SIZE}
-              basePath="/projects"
-              query={{ tech: tech || undefined }}
-            />
+            <SitePager page={page} total={total} pageSize={PAGE_SIZE} basePath="/projects" query={{ tech: tech || undefined }} />
           </div>
         )}
       </div>
 
       <section className="relative mt-20 overflow-hidden rounded-[28px] border border-line/80 bg-accent-soft/55 px-7 py-10 sm:px-10 sm:py-12">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-paper-raised/70 blur-2xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-paper/70 blur-2xl" />
         <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
           <div>
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-accent">Let&apos;s build something</p>

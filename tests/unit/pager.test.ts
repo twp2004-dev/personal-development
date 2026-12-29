@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildPages } from "../../src/components/breadcrumb-pager";
+import { buildPages } from "../../src/components/site-pager";
 import { pageRange } from "../../src/lib/utils";
 
-describe("buildPages（面包屑分页页码）", () => {
+describe("buildPages（极简页码分页）", () => {
   it("总页数不超过 7 时全部显示", () => {
     expect(buildPages(1, 1)).toEqual([1]);
     expect(buildPages(3, 7)).toEqual([1, 2, 3, 4, 5, 6, 7]);

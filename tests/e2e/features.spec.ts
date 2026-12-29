@@ -14,7 +14,7 @@ test.afterAll(async () => {
 });
 
 test.describe("列表分页与个人资料", () => {
-  test("文章每页 10 篇、项目每页 4 个，面包屑与上下页可翻页", async ({ page }) => {
+  test("文章每页 10 篇、项目每页 4 个，极简页码与上下页可翻页", async ({ page }) => {
     test.setTimeout(90_000);
     const db = getPool();
     const suffix = uniqueSuffix();
@@ -48,52 +48,64 @@ test.describe("列表分页与个人资料", () => {
       const totalPosts = publishedPosts + addPosts;
       const totalProjects = publishedProjects + addProjects;
 
-      // 文章：行式玻璃卡片，第一页 10 行，第二页显示剩余篇数与范围计数
+      // 文章：行式玻璃卡片，第一页 10 行，底部只保留箭头与页码
       await page.goto("/blog");
       const rows = page.locator("main article.glass");
       await expect(rows).toHaveCount(10);
-      await expect(page.locator(".c-web-pagination")).toContainText("第 1 - 10 条 共 " + totalPosts + " 条");
-      await expect(page.locator('.pg-btn[data-d="-1"]')).toHaveAttribute("aria-disabled", "true");
+      const pager = page.locator("nav.site-pager");
+      await expect(pager).toBeVisible();
+      await expect(pager.locator(".sp-num")).toHaveText(["1", "2"]);
+      await expect(pager.locator(".sp-num.is-on")).toHaveText("1");
+      await expect(pager.locator(".sp-num.is-on")).toHaveAttribute("aria-current", "page");
+      // 不再显示面包屑、条目范围文字或实心页码底块
+      await expect(page.locator(".pg-bc")).toHaveCount(0);
+      await expect(pager).not.toContainText("共 ");
+      await expect(pager).not.toContainText("条");
+      expect(await pager.locator(".sp-num.is-on").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+      expect(await pager.locator(".sp-num.is-on").evaluate((el) => getComputedStyle(el, "::after").height)).not.toBe("0px");
+      await expect(pager.locator('.sp-btn[aria-label="上一页"]')).toHaveAttribute("aria-disabled", "true");
 
-      await page.locator('a.pg-btn[data-d="1"]').click();
-      await page.waitForURL(/\/blog\?page=2/);
+      await pager.locator('a.sp-btn[aria-label="下一页"]').click();
+      await page.waitForURL(/\/blog\?page=2$/);
       await expect(rows).toHaveCount(totalPosts - 10);
-      const pager = page.locator(".c-web-pagination");
-      await expect(pager).toContainText("第 11 - " + totalPosts + " 条 共 " + totalPosts + " 条");
-      await expect(page.locator(".pg-num.is-on")).toHaveText("2");
-      await expect(page.locator('.pg-btn[data-d="1"]')).toHaveAttribute("aria-disabled", "true");
-      expect(await page.locator(".pg-num.is-on").evaluate((el) => getComputedStyle(el).animationName)).toBe("web-pagination-pop");
+      await expect(pager.locator(".sp-num.is-on")).toHaveText("2");
+      await expect(pager.locator('.sp-btn[aria-label="下一页"]')).toHaveAttribute("aria-disabled", "true");
+      await expect(pager.locator('a.sp-btn[aria-label="上一页"]')).toHaveAttribute("rel", "prev");
 
-      // 面包屑可点层级返回第 1 页
-      await pager.locator(".pg-bc a", { hasText: "文章列表" }).click();
+      // 点击页码 1 回到第一页
+      await pager.locator('a.sp-num[data-page="1"]').click();
       await page.waitForURL(/\/blog$/);
       await expect(rows).toHaveCount(10);
-      await expect(page.locator(".pg-num.is-on")).toHaveText("1");
+      await expect(pager.locator(".sp-num.is-on")).toHaveText("1");
 
-      // 分类筛选后的条数不受影响，仍可正常显示
+      // 分类筛选后的条数不受影响，分页仍只显示页码
       await page.goto("/blog?category=engineering");
       await expect(rows.first()).toBeVisible();
-      await expect(page.locator(".c-web-pagination .pg-info")).toContainText("共 ");
+      await expect(page.locator("nav.site-pager .sp-num.is-on")).toHaveText("1");
 
       // 项目：每页 4 个
       await page.goto("/projects");
       const cards = page.locator("main article.glass");
       await expect(cards).toHaveCount(4);
-      await expect(page.locator(".c-web-pagination")).toContainText("第 1 - 4 条 共 " + totalProjects + " 条");
-      await page.locator('a.pg-btn[data-d="1"]').click();
-      await page.waitForURL(/\/projects\?page=2/);
+      await expect(pager.locator(".sp-num")).toHaveText(["1", "2"]);
+      await expect(pager.locator(".sp-num.is-on")).toHaveText("1");
+      await expect(pager).not.toContainText("共 ");
+      await pager.locator('a.sp-btn[aria-label="下一页"]').click();
+      await page.waitForURL(/\/projects\?page=2$/);
       await expect(cards).toHaveCount(totalProjects - 4);
-      await expect(page.locator(".c-web-pagination")).toContainText("第 5 - " + totalProjects + " 条 共 " + totalProjects + " 条");
-      await expect(page.locator(".pg-num.is-on")).toHaveText("2");
-      await page.locator(".pg-bc a", { hasText: "项目作品" }).click();
+      await expect(pager.locator(".sp-num.is-on")).toHaveText("2");
+      await pager.locator('a.sp-num[data-page="1"]').click();
       await page.waitForURL(/\/projects$/);
       await expect(cards).toHaveCount(4);
+      await expect(pager.locator(".sp-num.is-on")).toHaveText("1");
 
-      // 技术筛选只剩一页时，上下页禁用
+      // 技术筛选只剩一页时，不显示多余页码，上下页禁用
       await page.goto("/projects?tech=E2E-PAGE");
       await expect(cards).toHaveCount(addProjects);
-      await expect(page.locator(".pg-num.is-on")).toHaveText("1");
-      await expect(page.locator('.pg-btn[data-d="1"]')).toHaveAttribute("aria-disabled", "true");
+      await expect(pager.locator(".sp-num")).toHaveText(["1"]);
+      await expect(pager.locator(".sp-num.is-on")).toHaveText("1");
+      await expect(pager.locator('.sp-btn[aria-label="下一页"]')).toHaveAttribute("aria-disabled", "true");
+      await expect(pager.locator('.sp-btn[aria-label="上一页"]')).toHaveAttribute("aria-disabled", "true");
     } finally {
       if (postIds.length) await db.query('DELETE FROM "Post" WHERE id = ANY($1::text[])', [postIds]);
       if (projectIds.length) await db.query('DELETE FROM "Project" WHERE id = ANY($1::text[])', [projectIds]);

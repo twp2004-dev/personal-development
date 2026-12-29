@@ -21,8 +21,6 @@ export async function AuthShell({
       <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border border-line bg-paper-raised shadow-[var(--shadow-soft)] lg:grid-cols-[0.82fr_1fr]">
         <aside className="relative hidden flex-col justify-between overflow-hidden border-r border-line/70 bg-accent-soft/60 p-10 text-ink lg:flex">
           <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0 opacity-70" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-16 h-64 w-64 rounded-full bg-paper-raised/70 blur-2xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-paper-raised/60 blur-2xl" />
           <Link href="/" className="relative inline-flex items-center gap-3">
             <BrandMark />
             <BrandName name={siteName} className="text-lg text-ink" />

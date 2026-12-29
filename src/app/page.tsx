@@ -59,10 +59,10 @@ export default async function HomePage() {
       {/* ---------- Hero：浅蓝白首屏 ---------- */}
       <section className="relative overflow-hidden">
         <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="pointer-events-none absolute -left-28 top-10 h-72 w-72 rounded-full bg-accent-soft/70 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-28 top-10 h-72 w-72 rounded-full" style={{ background: "radial-gradient(circle, var(--accent-soft) 0%, transparent 68%)" }} />
         <div className="wrap relative grid items-center gap-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-24 lg:pt-16">
           <div className="lg:col-span-7">
-            <p className="reveal inline-flex items-center gap-2.5 rounded-full border border-line bg-paper-raised/80 px-3.5 py-1.5 text-[0.76rem] font-semibold tracking-[0.06em] text-accent backdrop-blur-sm">
+            <p className="reveal inline-flex items-center gap-2.5 rounded-full border border-line bg-paper-raised/80 px-3.5 py-1.5 text-[0.76rem] font-semibold tracking-[0.06em] text-accent">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
               {settings.heroKicker}
             </p>
@@ -82,7 +82,7 @@ export default async function HomePage() {
                 开始阅读
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-              <Link href="/projects" className={buttonClasses({ variant: "outline", size: "lg", className: "bg-paper-raised/70 px-7 backdrop-blur-sm" })}>
+              <Link href="/projects" className={buttonClasses({ variant: "outline", size: "lg", className: "bg-paper-raised/70 px-7" })}>
                 看看项目
               </Link>
             </div>
@@ -223,8 +223,6 @@ export default async function HomePage() {
       {/* ---------- 项目作品：浅蓝底上的白色作品卡 ---------- */}
       <section className="wrap pt-20 lg:pt-24">
         <div className="relative overflow-hidden rounded-[28px] border border-line/80 bg-accent-soft/55 px-6 py-12 sm:px-10 sm:py-14 lg:px-12">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-paper-raised/70 blur-2xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-paper/70 blur-2xl" />
           <div className="relative flex flex-wrap items-end justify-between gap-5">
             <div>
               <p className="flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-accent">
@@ -275,7 +273,6 @@ export default async function HomePage() {
 
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-[22px] border border-line bg-paper-raised p-7 shadow-[var(--shadow-soft)] sm:p-8">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-14 h-40 w-40 rounded-full bg-accent-soft/80 blur-2xl" />
               <div className="relative flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent"><Users className="h-[18px] w-[18px]" /></span>
                 <div>
