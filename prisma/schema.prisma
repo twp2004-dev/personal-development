@@ -63,6 +63,7 @@ model User {
   bookmarks  Bookmark[]
   reports    CommentReport[]
   auditLogs  AuditLog[]
+  readingHistory ReadingHistory[]
 }
 
 model Account {
@@ -156,6 +157,7 @@ model Post {
   comments  Comment[]
   likes     Like[]
   bookmarks Bookmark[]
+  readingHistory ReadingHistory[]
 
   @@index([status, publishedAt])
   @@index([categoryId])
@@ -275,4 +277,19 @@ model AuditLog {
 
   @@index([createdAt])
   @@index([actorId])
+}
+
+/// 登录读者的阅读记录：每篇文章每人只保留最近一次阅读时间。
+model ReadingHistory {
+  id       String   @id @default(cuid())
+  userId   String
+  postId   String
+  viewedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@index([userId, viewedAt])
+  @@index([postId])
 }

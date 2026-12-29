@@ -59,7 +59,9 @@ test.describe("公开站点", () => {
 
   test("关于页、登录页与注册页正常渲染", async ({ page }) => {
     await page.goto("/about");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("林墨");
+    // 作者姓名可在后台「站点设置」修改，这里只断言页面渲染出了非空的作者标题。
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("");
     await page.goto("/login");
     await expect(page.locator("#login-email")).toBeVisible();
     await page.goto("/register");

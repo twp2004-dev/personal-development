@@ -41,7 +41,7 @@ export function Pagination({
       </p>
       <div className="flex items-center gap-1.5">
         {page > 1 ? (
-          <Link href={hrefFor(page - 1)} aria-label="上一页" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-soft transition-colors hover:border-ink hover:text-ink">
+          <Link href={hrefFor(page - 1)} aria-label="上一页" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-soft transition-colors hover:border-accent/50 hover:text-accent">
             <ChevronLeft className="h-4 w-4" />
           </Link>
         ) : (
@@ -59,7 +59,7 @@ export function Pagination({
               aria-current={item === page ? "page" : undefined}
               className={cn(
                 "inline-flex h-9 min-w-9 items-center justify-center rounded-full px-3 text-sm font-medium transition-colors",
-                item === page ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink",
+                item === page ? "bg-accent text-accent-ink shadow-sm" : "text-ink-soft hover:bg-accent-soft/60 hover:text-accent",
               )}
             >
               {item}
@@ -67,7 +67,7 @@ export function Pagination({
           ),
         )}
         {page < totalPages ? (
-          <Link href={hrefFor(page + 1)} aria-label="下一页" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-soft transition-colors hover:border-ink hover:text-ink">
+          <Link href={hrefFor(page + 1)} aria-label="下一页" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-soft transition-colors hover:border-accent/50 hover:text-accent">
             <ChevronRight className="h-4 w-4" />
           </Link>
         ) : (

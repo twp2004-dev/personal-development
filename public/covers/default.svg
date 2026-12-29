@@ -1,15 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2eadb"/><stop offset="1" stop-color="#dfd1ba"/></linearGradient>
+    <linearGradient id="defBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dceeff"/><stop offset=".5" stop-color="#f8fbff"/><stop offset="1" stop-color="#d9ebfc"/></linearGradient>
+    <pattern id="defDots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#a9cdee"/></pattern>
   </defs>
-  <rect width="1200" height="675" fill="url(#g)"/>
-  <circle cx="920" cy="300" r="230" fill="#b4452b"/>
-  <circle cx="920" cy="300" r="290" fill="none" stroke="#b4452b" stroke-opacity=".28" stroke-width="2"/>
-  <path d="M0 560 Q300 440 600 560 T1200 540 V675 H0Z" fill="#2f4a3e"/>
-  <path d="M0 590 Q300 500 600 590 T1200 580 V675 H0Z" fill="#1d2a24" opacity=".55"/>
-  <g fill="none" stroke="#1b1a17" stroke-opacity=".18" stroke-width="1"><path d="M80 90h300M80 130h180M820 90h300M820 130h200"/></g>
-  <text x="80" y="322" font-family="Georgia, 'Songti SC', 'Noto Serif SC', serif" font-size="96" font-weight="700" fill="#1b1a17">杨桃<tspan font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="84" font-weight="700" fill="#b4452b" dx="8">coding</tspan></text>
-  <text x="86" y="386" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" letter-spacing="8" fill="#6c6454">STARFRUIT / CODING</text>
-  <rect x="86" y="424" width="84" height="5" fill="#b4452b"/>
-  <text x="1120" y="630" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="18" letter-spacing="5" fill="#f2eadb" opacity=".8">ESSAYS / 2026</text>
+  <rect width="1200" height="675" fill="url(#defBg)"/>
+  <rect width="1200" height="675" fill="url(#defDots)" opacity=".6"/>
+  <circle cx="952" cy="322" r="244" fill="#cfe5f9" opacity=".75"/>
+  <circle cx="952" cy="322" r="296" fill="none" stroke="#b3d5f3" stroke-width="2" opacity=".7"/>
+  <circle cx="100" cy="620" r="150" fill="#e6f3fe" opacity=".9"/>
+  <!-- 品牌标识 -->
+  <g transform="translate(86 136) scale(1.7)">
+    <rect x="4" y="4.5" width="58" height="58" rx="15" fill="#0d241d" opacity=".25"/>
+    <rect x="1.5" y="1.5" width="58" height="58" rx="15" fill="#184a3d"/>
+    <g transform="rotate(7 32 32.5)">
+      <polygon points="32 8.5 38.936 22.954 54.825 25.084 43.223 36.146 46.107 51.916 32 44.3 17.893 51.916 20.777 36.146 9.175 25.084 25.064 22.954" fill="#f3bf4d" stroke="#fbe29a" stroke-width="1.4" stroke-linejoin="round"/>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M25.6 26.2 20.6 32l5 5.8" stroke="#113a30" stroke-width="3.1"/>
+      <path d="M38.4 26.2 43.4 32l-5 5.8" stroke="#113a30" stroke-width="3.1"/>
+      <path d="M35.3 25.6 28.7 38.4" stroke="#b8402a" stroke-width="3.2"/>
+    </g>
+  </g>
+  <!-- 品牌字标 -->
+  <text x="80" y="382" font-family="'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="92" font-weight="700" fill="#15395f">杨桃<tspan font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="80" font-weight="700" fill="#2f6fb0" dx="10">coding</tspan></text>
+  <text x="86" y="446" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="20" letter-spacing="8" fill="#5a7c9d">STARFRUIT / CODING</text>
+  <rect x="86" y="478" width="80" height="5" rx="2.5" fill="#3b82c4"/>
+  <text x="86" y="544" font-family="'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="24" fill="#47607c">写代码，也写生活。</text>
+  <!-- 右侧摘录卡 -->
+  <g transform="rotate(6 958 332)">
+    <rect x="812" y="168" width="300" height="346" rx="28" fill="#8fb9e0" opacity=".22"/>
+    <rect x="800" y="156" width="300" height="346" rx="28" fill="#ffffff" stroke="#c3dcf4" stroke-width="2"/>
+    <circle cx="842" cy="196" r="7" fill="#7cb6e8"/><circle cx="864" cy="196" r="7" fill="#b3d6f4"/><circle cx="886" cy="196" r="7" fill="#d8e9f9"/>
+    <path d="M830 226h240" stroke="#e1eefb" stroke-width="2"/>
+    <text x="836" y="302" font-family="'Cascadia Mono', Consolas, monospace" font-size="72" font-weight="700" fill="#2f6fb0">&gt;_</text>
+    <rect x="836" y="336" width="12" height="30" rx="4" fill="#9cc8ee"/>
+    <g fill="#d5e6f7"><rect x="836" y="404" width="228" height="11" rx="5.5"/><rect x="836" y="430" width="180" height="11" rx="5.5"/><rect x="836" y="456" width="132" height="11" rx="5.5"/></g>
+  </g>
+  <g stroke="#3b82c4" stroke-width="2.8" stroke-linecap="round" opacity=".75"><path d="M1104 118v20M1094 128h20"/><path d="M722 522v16M714 530h16"/></g>
+  <path d="M1118 420l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" fill="#7cb6e8" opacity=".8"/>
+  <text x="1120" y="628" text-anchor="end" font-family="'Cascadia Mono', Consolas, monospace" font-size="17" letter-spacing="5" fill="#5a7c9d">NOTES &amp; CODE / 2026</text>
 </svg>

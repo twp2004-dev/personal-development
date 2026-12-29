@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { signIn, signOut } from "@/auth";
 import { prisma } from "@/lib/db";
-import { loginSchema, registerSchema, zodFieldErrors, profileSchema, passwordChangeSchema } from "@/lib/validation";
+import { avatarSchema, loginSchema, registerSchema, zodFieldErrors, profileSchema, passwordChangeSchema } from "@/lib/validation";
 import { requireUserAction, safeNextPath } from "@/lib/auth-guard";
 import { writeAudit } from "@/lib/audit";
 import type { ActionState } from "@/lib/action-state";
@@ -152,4 +152,18 @@ export async function changePasswordAction(_prev: ActionState, formData: FormDat
   await prisma.user.update({ where: { id: user.id }, data: { passwordHash } });
   await writeAudit({ actorId: user.id, action: "user.password.change", entityType: "User", entityId: user.id });
   return { ok: true, success: "密码已更新，下次登录请使用新密码。" };
+}
+
+/** 更新头像：image 为空字符串时恢复为首字母头像。只允许站内上传路径或 http(s) 图片地址。 */
+export async function updateAvatarAction(formData: FormData): Promise<ActionState> {
+  const user = await requireUserAction();
+  const image = str(formData, "image").trim();
+  const parsed = avatarSchema.safeParse({ image });
+  if (!parsed.success) {
+    return { error: "头像地址不正确。", fieldErrors: zodFieldErrors(parsed.error) };
+  }
+  await prisma.user.update({ where: { id: user.id }, data: { image: parsed.data.image || null } });
+  await writeAudit({ actorId: user.id, action: "user.avatar.update", entityType: "User", entityId: user.id });
+  revalidatePath("/", "layout");
+  return { ok: true, success: parsed.data.image ? "头像已更新。" : "已恢复默认头像。" };
 }

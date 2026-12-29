@@ -59,7 +59,7 @@ function CategoryRow({ category }: { category: CategoryItem }) {
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <details className="group relative">
-            <summary className="inline-flex h-8 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line px-2.5 text-xs font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink [&::-webkit-details-marker]:hidden">
+            <summary className="inline-flex h-8 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line px-2.5 text-xs font-medium text-ink-soft transition-colors hover:border-accent/50 hover:text-accent [&::-webkit-details-marker]:hidden">
               <Pencil className="h-3.5 w-3.5" /> 编辑
             </summary>
             <div className="mt-2 w-full min-w-[260px] rounded-xl border border-line bg-paper-raised p-4 shadow-lg sm:absolute sm:right-0 sm:z-20 sm:w-80">
@@ -135,7 +135,7 @@ function TagRow({ tag }: { tag: TagItem }) {
       </div>
       <div className="flex shrink-0 items-center gap-1">
         <details className="relative">
-          <summary className="inline-flex h-8 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line px-2.5 text-xs font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink [&::-webkit-details-marker]:hidden"><Pencil className="h-3.5 w-3.5" /> 编辑</summary>
+          <summary className="inline-flex h-8 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line px-2.5 text-xs font-medium text-ink-soft transition-colors hover:border-accent/50 hover:text-accent [&::-webkit-details-marker]:hidden"><Pencil className="h-3.5 w-3.5" /> 编辑</summary>
           <div className="absolute right-0 z-20 mt-2 w-72 rounded-xl border border-line bg-paper-raised p-4 shadow-lg">
             <form action={formAction} className="space-y-3">
               <input type="hidden" name="id" value={tag.id} />

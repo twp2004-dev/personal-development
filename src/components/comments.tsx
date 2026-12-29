@@ -75,7 +75,7 @@ function CommentComposer({
           <FormAlert type="success">
             {state.success}
             {onDone && (
-              <button type="button" onClick={onDone} className="ml-2 underline underline-offset-2">收起</button>
+              <button type="button" onClick={onDone} className="glass-btn ml-2 inline-flex items-center rounded-full bg-paper-raised/60 px-2.5 py-0.5 text-xs font-semibold text-ink hover:text-accent">收起</button>
             )}
           </FormAlert>
         </div>
@@ -147,12 +147,12 @@ function CommentBody({
           <p className="mt-2 whitespace-pre-wrap break-words text-[0.93rem] leading-7 text-ink">{comment.content}</p>
           <div className="mt-2.5 flex flex-wrap items-center gap-4 text-[0.76rem] text-ink-faint">
             {currentUserId && (
-              <button type="button" onClick={() => { setReplying((v) => !v); setReporting(false); }} className="inline-flex items-center gap-1 transition-colors hover:text-accent">
+              <button type="button" onClick={() => { setReplying((v) => !v); setReporting(false); }} className="glass-btn inline-flex items-center gap-1 rounded-full bg-paper-raised/50 px-2.5 py-1 text-xs font-medium text-ink-soft transition-colors hover:text-accent">
                 <MessageCircle className="h-3.5 w-3.5" /> {replying ? "取消回复" : "回复"}
               </button>
             )}
             {canReport && (
-              <button type="button" onClick={() => { setReporting((v) => !v); setReplying(false); }} className="inline-flex items-center gap-1 transition-colors hover:text-accent">
+              <button type="button" onClick={() => { setReporting((v) => !v); setReplying(false); }} className="glass-btn inline-flex items-center gap-1 rounded-full bg-paper-raised/50 px-2.5 py-1 text-xs font-medium text-ink-soft transition-colors hover:text-accent">
                 <Flag className="h-3.5 w-3.5" /> 举报
               </button>
             )}
@@ -209,7 +209,7 @@ export function CommentSection({
       ) : (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-paper-raised p-5">
           <p className="text-sm text-ink-soft">登录后即可参与讨论、回复其他读者。</p>
-          <Link href={`/login?next=/blog/${postSlug}%23comments`} className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-sm font-semibold text-paper transition-opacity hover:opacity-90">
+          <Link href={`/login?next=/blog/${postSlug}%23comments`} className="glass-btn inline-flex h-10 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm transition-colors hover:bg-accent-hover">
             登录后评论
           </Link>
         </div>

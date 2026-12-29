@@ -79,7 +79,7 @@ export default async function DashboardPostsPage({
             <Link
               key={tab.value || "all"}
               href={tabHref(tab.value)}
-              className={cn("rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors", status === tab.value ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink")}
+              className={cn("rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors", status === tab.value ? "bg-accent-soft text-accent" : "text-ink-soft hover:bg-accent-soft/60 hover:text-accent")}
             >
               {tab.label}
             </Link>

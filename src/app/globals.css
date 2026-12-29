@@ -4,43 +4,78 @@
 
 :root {
   color-scheme: light;
-  --paper: #f4f0e7;
-  --paper-raised: #fbf8f2;
-  --paper-deep: #ece6da;
-  --ink: #1b1a17;
-  --ink-soft: #555148;
-  --ink-faint: #8a8377;
-  --line: #ddd5c6;
-  --line-strong: #c6bcaa;
-  --accent: #b4452b;
-  --accent-hover: #97361f;
-  --accent-soft: #f2e1d8;
-  --accent-ink: #fbf8f2;
-  --forest: #2f4a3e;
-  --code-bg: #201f1c;
-  --code-ink: #f1ecdf;
-  --font-serif-stack: "Noto Serif SC Variable", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
-  --font-sans-stack: "Segoe UI", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  /* 玻璃质感 · 柔光底：页面底色 / 文字 / 主色 / 点缀 / 分隔线 */
+  --paper: #EAF0F6;
+  --paper-raised: rgba(247, 249, 252, 0.72);
+  --paper-deep: #dfe8f1;
+  --ink: #10151C;
+  --ink-soft: #4F5B69;
+  --ink-faint: #6d7a8a;
+  --line: #D5DEE8;
+  --line-strong: #b6c4d4;
+  --accent: #CC4520;
+  --accent-hover: #B33A19;
+  --accent-soft: #f9e6dd;
+  --accent-ink: #FFFFFF;
+  --forest: #2B6CB0;
+  --info: #2B6CB0;
+  --danger: #B42318;
+  --danger-hover: #961A11;
+  --code-bg: #eef3f9;
+  --code-ink: #1d2c3b;
+
+  /* 玻璃质感 · 浮层毛玻璃与柔光 */
+  --radius-card: 18px;
+  --shadow-soft: 0 10px 30px rgba(16, 21, 28, 0.10);
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-2: rgba(247, 249, 252, 0.42);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-nav: rgba(234, 240, 246, 0.62);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06));
+  --glass-highlight: rgba(255, 255, 255, 0.78);
+  --field-bg: #ffffff;
+  --blob-warm: rgba(255, 217, 199, 0.92);
+  --blob-cool: rgba(201, 226, 255, 0.92);
+  --bg-sheen: #eef3f8;
+
+  --font-serif-stack: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans-stack: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono-stack: "JetBrains Mono", "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
 }
 
 .dark {
   color-scheme: dark;
-  --paper: #151512;
-  --paper-raised: #1e1e1a;
-  --paper-deep: #26251f;
-  --ink: #f0eadf;
-  --ink-soft: #b4ac9c;
-  --ink-faint: #817b6d;
-  --line: #34322b;
-  --line-strong: #4a463c;
-  --accent: #df7a57;
-  --accent-hover: #ef8f6c;
-  --accent-soft: #3a241b;
-  --accent-ink: #171512;
-  --forest: #8db4a0;
-  --code-bg: #0d0d0b;
-  --code-ink: #ede6d6;
+  --paper: #0e1622;
+  --paper-raised: rgba(24, 37, 54, 0.72);
+  --paper-deep: #1b2a3c;
+  --ink: #eef3f9;
+  --ink-soft: #b6c3d3;
+  --ink-faint: #91a2b5;
+  --line: #2a3a4e;
+  --line-strong: #415670;
+  --accent: #F07A55;
+  --accent-hover: #ff9473;
+  --accent-soft: rgba(204, 69, 32, 0.24);
+  --accent-ink: #1b0d07;
+  --forest: #8ec5ff;
+  --info: #8ec5ff;
+  --danger: #c0392b;
+  --danger-hover: #a52f23;
+  --code-bg: #0d1827;
+  --code-ink: #dbe7f5;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --glass-bg: rgba(26, 40, 58, 0.66);
+  --glass-bg-2: rgba(18, 30, 45, 0.42);
+  --glass-strong: rgba(24, 38, 56, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-nav: rgba(14, 22, 34, 0.62);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+  --field-bg: #152233;
+  --blob-warm: rgba(204, 90, 60, 0.18);
+  --blob-cool: rgba(43, 108, 176, 0.22);
+  --bg-sheen: #0e1622;
 }
 
 @theme inline {
@@ -57,6 +92,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
   --color-forest: var(--forest);
+  --color-info: var(--info);
+  --color-danger: var(--danger);
   --color-code-bg: var(--code-bg);
   --color-code-ink: var(--code-ink);
   --font-sans: var(--font-sans-stack);
@@ -83,11 +120,21 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* 玻璃质感 · 柔光底：两三团暖橘 / 浅蓝光斑叠在浅灰蓝底色上，不使用紫蓝渐变 */
   background-image:
-    radial-gradient(ellipse 60% 40% at 10% -5%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 65%),
-    radial-gradient(ellipse 50% 35% at 95% 5%, color-mix(in srgb, var(--forest) 6%, transparent), transparent 65%);
+    radial-gradient(circle at 20% 15%, var(--blob-warm) 0, transparent 45%),
+    radial-gradient(circle at 85% 70%, var(--blob-cool) 0, transparent 50%),
+    linear-gradient(180deg, var(--bg-sheen), var(--paper));
   background-attachment: fixed;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 ::selection {
@@ -138,8 +185,8 @@ button:disabled {
   left: 0.75rem;
   z-index: 100;
   transform: translateY(-200%);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--accent-ink);
   padding: 0.6rem 1rem;
   border-radius: 999px;
   font-size: 0.875rem;
@@ -203,8 +250,8 @@ button:disabled {
   .field-input {
     width: 100%;
     border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--paper-raised);
+    border-radius: 12px;
+    background: var(--field-bg);
     color: var(--ink);
     padding: 0.68rem 0.85rem;
     font-size: 0.95rem;
@@ -228,7 +275,7 @@ button:disabled {
 }
 
 .field-input[aria-invalid="true"] {
-  border-color: #b42318;
+  border-color: var(--danger);
 }
 
 .field-hint {
@@ -240,28 +287,69 @@ button:disabled {
 .field-error {
   margin-top: 0.35rem;
   font-size: 0.8rem;
-  color: var(--accent);
+  color: var(--danger);
 }
 
 .panel {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper-raised);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  background: linear-gradient(145deg, var(--glass-bg), var(--glass-bg-2));
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
+}
+
+/* ---------- 玻璃质感：卡片、浮层与按钮 ---------- */
+.glass {
+  background: linear-gradient(145deg, var(--glass-bg), var(--glass-bg-2));
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
+  border-radius: var(--radius-card);
+}
+
+/* 所有使用纸白卡片的容器自动获得毛玻璃背景；正文区仍然是实色，保证可读性。 */
+[class*="bg-paper-raised"] {
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* 读者可点击的按钮：半透明柔光 + 毛玻璃 + 白色描边，叠加在各按钮自身的底色上。 */
+/* 不覆盖 position：图标按钮（如密码可见切换）需要保留 Tailwind 的 absolute 定位。 */
+.glass-btn {
+  border: 1px solid var(--glass-border);
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.glass-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px rgba(16, 21, 28, 0.16), inset 0 1px 0 var(--glass-highlight);
+}
+.glass-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+.dark .glass-btn:hover {
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-highlight);
 }
 
 .panel-flat {
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   background: transparent;
 }
 
 .card-lift {
-  transition: transform 0.45s var(--ease-out-expo), border-color 0.3s ease;
+  transition: transform 0.45s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card-lift:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-strong);
+  transform: translateY(-3px);
+  border-color: var(--glass-border);
+  box-shadow: 0 18px 40px rgba(16, 21, 28, 0.14);
 }
 
 .cover-zoom {
@@ -305,7 +393,509 @@ button:disabled {
   animation: spin-slow 1s linear infinite;
 }
 
+/* ---------- 顶部导航：滑动指示条与快捷抽屉 ---------- */
+
+/* 网页导航栏 改写自 HyperUI（MIT，© Mark Mead，https://github.com/markmead/hyperui）的 marketing/headers/1.html：左标志、中导航、右操作按钮与折叠菜单结构；去 Tailwind 并增加滑动指示条与页内预览。
+   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* 本项目在组件骨架之上改为站点真实顶栏：四枚导航标签共享一条弹簧指示条，菜单按钮展开站内快捷入口与账号操作，颜色全部取自浅蓝白主题变量。 */
+@layer components {
+.c-web-navbar {
+  --nb-sp: linear(0,.07,.245,.475,.716,.931,1.1,1.212,1.267,1.272,1.239,1.184,1.118,1.054,.999,.958,.934,.925,.928,.94,.956,.975,.992,1.005,1.015,1.02,1.021,1.019,1.015,1.01,1.005,1.001,.997,.995,.994,.994,.995,.996,.998,.999,1);
+  --nb-i: 0;
+  --color-surface: var(--paper-raised);
+  --color-text: var(--ink);
+  --color-muted: var(--ink-soft);
+  --color-line: var(--line);
+  --color-primary: var(--accent);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  color: var(--color-text);
+  font-family: var(--font-sans-stack);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.c-web-navbar .nb-bar {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 1.8vw, 1.5rem);
+}
+
+.c-web-navbar .nb-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 74px);
+  align-items: center;
+  margin: 0 auto;
+}
+
+.c-web-navbar .nb-ind {
+  position: absolute;
+  left: 25px;
+  bottom: 2px;
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-primary);
+  transform: translateX(calc(var(--nb-i) * 74px));
+  transition: transform 0.38s var(--nb-sp), opacity 0.2s ease;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.c-web-navbar .nb-nav[data-active="false"] .nb-ind {
+  opacity: 0;
+}
+
+.c-web-navbar .nb-tab {
+  position: relative;
+  z-index: 1;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: 500 0.94rem/1 var(--font-sans-stack);
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.c-web-navbar .nb-tab:hover {
+  color: var(--color-text);
+}
+
+.c-web-navbar .nb-tab.is-on {
+  color: var(--color-text);
+  font-weight: 650;
+}
+
+.c-web-navbar .nb-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.c-web-navbar .nb-cta {
+  height: 36px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--color-primary);
+  color: var(--accent-ink);
+  font: 600 0.84rem/1 var(--font-sans-stack);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.16s ease;
+}
+
+.c-web-navbar .nb-cta:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 12px 26px -8px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.c-web-navbar .nb-cta:active {
+  transform: scale(0.95);
+}
+
+.c-web-navbar .nb-ham {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--color-text);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.c-web-navbar .nb-ham:hover {
+  background: var(--glass-strong);
+  color: var(--accent);
+}
+
+.c-web-navbar .nb-ham:active {
+  transform: scale(0.92);
+}
+
+.c-web-navbar .nb-ham-lines {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+}
+
+.c-web-navbar .nb-ham-lines path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  transform-origin: 9px 9px;
+  transition: transform 0.3s var(--nb-sp), opacity 0.18s ease;
+}
+
+.c-web-navbar.is-menu .nb-ham-lines .l1 { transform: translateY(3.5px) rotate(45deg); }
+.c-web-navbar.is-menu .nb-ham-lines .l2 { opacity: 0; }
+.c-web-navbar.is-menu .nb-ham-lines .l3 { transform: translateY(-3.5px) rotate(-45deg); }
+.c-web-navbar.is-menu .nb-ham { background: var(--accent); color: var(--accent-ink); }
+
+.c-web-navbar .nb-drawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 2px);
+  z-index: 2;
+  padding: 18px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+  background: linear-gradient(145deg, var(--glass-strong), var(--glass-bg));
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: 50% 0;
+  transition: opacity 0.22s ease, transform 0.32s var(--nb-sp), visibility 0.22s ease;
+}
+
+.c-web-navbar.is-menu .nb-drawer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.c-web-navbar .nb-drawer-label {
+  margin: 0 0 8px 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.c-web-navbar .nb-ditems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.c-web-navbar .nb-side .nb-ditems {
+  grid-template-columns: 1fr;
+}
+
+.c-web-navbar .nb-ditem {
+  min-height: 58px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: transparent;
+  color: var(--color-text);
+  font: 600 0.9rem/1.3 var(--font-sans-stack);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.c-web-navbar .nb-ditem:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.c-web-navbar .nb-ditem.is-on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.c-web-navbar .nb-ditem small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.c-web-navbar .nb-ditem-arrow {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--ink-faint);
+  transition: transform 0.25s var(--nb-sp), color 0.2s ease;
+}
+
+.c-web-navbar .nb-ditem:hover .nb-ditem-arrow {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+.c-web-navbar .nb-ditem.is-compact {
+  min-height: 44px;
+  padding: 7px 11px;
+  justify-content: flex-start;
+  gap: 9px;
+  font-weight: 500;
+}
+
+.c-web-navbar .nb-ditem.is-compact > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.c-web-navbar .nb-ditem.is-compact small {
+  display: inline;
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+}
+
+.c-web-navbar .nb-auth {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.c-web-navbar .nb-auth-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
+  color: var(--color-text);
+  font: 600 0.82rem/1 var(--font-sans-stack);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.c-web-navbar .nb-auth-btn:hover {
+  background: var(--glass-strong);
+  color: var(--accent);
+}
+
+.c-web-navbar .nb-auth-btn.is-primary {
+  border-color: var(--glass-border);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.c-web-navbar .nb-auth-btn.is-primary:hover {
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+.c-web-navbar button:focus-visible,
+.c-web-navbar a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  .c-web-navbar .nb-drawer {
+    top: calc(100% + 2px);
+    padding: 14px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .c-web-navbar {
+    height: 64px;
+  }
+  .c-web-navbar .nb-actions { gap: 4px; }
+  .c-web-navbar .nb-actions > a[aria-label="搜索"],
+  .c-web-navbar .nb-actions > button:not(.nb-ham) {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+}
+
+/* ---------- 站点顶栏：毛玻璃导航 ---------- */
+.site-header {
+  background: var(--glass-nav);
+  border-bottom: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 10px 30px rgba(16, 21, 28, 0.06);
+}
+
+/* ---------- 面包屑分页（Breadcrumb & Pager） ---------- */
+/* 面包屑分页 改写自 dsh-design-studio 的 web-pagination.html（MIT）：上方面包屑 + 范围计数 + 页码切换骨架；
+   本项目把原型里的按钮交互改为服务端分页的真实链接，保留当前页填充轻弹、首尾禁用与端点圆角。 */
+@layer components {
+  .c-web-pagination {
+    width: 100%;
+    border-radius: var(--radius-card);
+    padding: 12px 16px 14px;
+    display: grid;
+    gap: 10px;
+    color: var(--ink);
+    font-family: var(--font-sans-stack);
+    background: linear-gradient(145deg, var(--glass-bg), var(--glass-bg-2));
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
+  }
+  .c-web-pagination .pg-bc {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  .c-web-pagination .pg-bc li { display: inline-flex; align-items: center; gap: 4px; }
+  .c-web-pagination .pg-bc a,
+  .c-web-pagination .pg-bc span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 28px;
+    padding: 2px 8px;
+    border-radius: 9px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .c-web-pagination .pg-bc a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+  .c-web-pagination .pg-bc .is-cur { color: var(--ink); font-weight: 600; }
+  .c-web-pagination .pg-bc svg { width: 11px; height: 11px; color: var(--ink-faint); }
+  .c-web-pagination .pg-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  .c-web-pagination .pg-info b { color: var(--ink); font-weight: 600; }
+  .c-web-pagination .pg-info span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c-web-pagination .pg-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .c-web-pagination .pg-btn,
+  .c-web-pagination .pg-num,
+  .c-web-pagination .pg-gap {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 4px 14px rgba(16, 21, 28, 0.06), inset 0 1px 0 var(--glass-highlight);
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .c-web-pagination .pg-btn svg { width: 14px; height: 14px; }
+  .c-web-pagination a.pg-btn:hover,
+  .c-web-pagination a.pg-num:hover {
+    background: var(--glass-strong);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .c-web-pagination a.pg-btn:active,
+  .c-web-pagination a.pg-num:active { transform: scale(0.9); }
+  .c-web-pagination .pg-num.is-on {
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-color: var(--glass-border);
+    box-shadow: 0 4px 12px -3px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    animation: web-pagination-pop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .c-web-pagination .pg-btn[aria-disabled="true"],
+  .c-web-pagination .pg-gap {
+    opacity: 0.36;
+    box-shadow: none;
+    pointer-events: none;
+    cursor: default;
+  }
+  .pg-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@keyframes web-pagination-pop {
+  from { transform: scale(0.86); }
+  to { transform: scale(1); }
+}
+
+/* 首页首屏的淡蓝点阵，只在边缘处渐隐，不抢正文。 */
+.hero-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 42%, #000 18%, transparent 76%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 42%, #000 18%, transparent 76%);
+}
+
 /* ---------- 文章与编辑器排版 ---------- */
+
 
 .prose-editorial {
   color: var(--ink);
@@ -331,7 +921,7 @@ button:disabled {
 .prose-editorial h3,
 .prose-editorial h4 {
   font-family: var(--font-serif-stack);
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -381,9 +971,9 @@ button:disabled {
 .prose-editorial blockquote {
   margin: 1.8em 0;
   padding: 0.15rem 0 0.15rem 1.35rem;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
   font-family: var(--font-serif-stack);
-  font-size: 1.12em;
+  font-size: 1.04em;
   color: var(--ink-soft);
 }
 
@@ -430,7 +1020,8 @@ button:disabled {
 .prose-editorial pre {
   margin: 1.7em 0;
   padding: 1.15rem 1.25rem;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background: var(--code-bg);
   color: var(--code-ink);
   overflow-x: auto;

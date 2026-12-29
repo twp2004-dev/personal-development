@@ -1,15 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
-  <rect width="1200" height="675" fill="#2f4a3e"/>
-  <g stroke="#8db4a0" stroke-opacity=".26" stroke-width="1">
-    <path d="M0 75h1200M0 150h1200M0 225h1200M0 300h1200M0 375h1200M0 450h1200M0 525h1200M0 600h1200"/>
-    <path d="M75 0v675M150 0v675M225 0v675M300 0v675M375 0v675M450 0v675M525 0v675M600 0v675M675 0v675M750 0v675M825 0v675M900 0v675M975 0v675M1050 0v675M1125 0v675"/>
+  <defs>
+    <linearGradient id="gridBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5faff"/><stop offset="1" stop-color="#dfeefe"/></linearGradient>
+    <pattern id="gridDots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#a9cdee"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#gridBg)"/>
+  <rect width="1200" height="675" fill="url(#gridDots)" opacity=".8"/>
+  <circle cx="1080" cy="90" r="170" fill="#d3e8fb" opacity=".7"/>
+  <circle cx="110" cy="600" r="150" fill="#e3f1fd" opacity=".9"/>
+  <!-- 左侧界面线框 -->
+  <g transform="rotate(-3 440 350)">
+    <rect x="132" y="160" width="580" height="390" rx="24" fill="#a9cbea" opacity=".2"/>
+    <rect x="120" y="148" width="580" height="390" rx="24" fill="#ffffff" stroke="#bdd9f3" stroke-width="2"/>
+    <circle cx="158" cy="184" r="7" fill="#7cb6e8"/><circle cx="182" cy="184" r="7" fill="#b3d6f4"/><circle cx="206" cy="184" r="7" fill="#d8e9f9"/>
+    <path d="M120 214h580" stroke="#e1eefb" stroke-width="2"/>
+    <rect x="156" y="244" width="236" height="168" rx="14" fill="#e7f3fe" stroke="#a8cdef" stroke-width="2"/>
+    <path d="M184 366l46-38 38 22 44-40 54 36" fill="none" stroke="#3b82c4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+    <rect x="424" y="244" width="240" height="76" rx="12" fill="#ffffff" stroke="#a8cdef" stroke-width="2"/>
+    <circle cx="458" cy="282" r="15" fill="#cfe5f8"/><rect x="486" y="270" width="130" height="10" rx="5" fill="#a8cdef"/><rect x="486" y="290" width="90" height="9" rx="4.5" fill="#d8e9f9"/>
+    <rect x="424" y="336" width="240" height="76" rx="12" fill="#dcecfb" stroke="#a8cdef" stroke-width="2"/>
+    <rect x="458" y="360" width="170" height="10" rx="5" fill="#9cc6ec"/><rect x="458" y="382" width="112" height="9" rx="4.5" fill="#c1dcf5"/>
+    <g fill="#cfe5f8"><rect x="156" y="440" width="152" height="12" rx="6"/><rect x="156" y="466" width="98" height="12" rx="6"/></g>
+    <rect x="424" y="441" width="102" height="36" rx="18" fill="#3b82c4"/><rect x="448" y="456" width="54" height="7" rx="3.5" fill="#ffffff"/>
   </g>
-  <circle cx="850" cy="250" r="145" fill="#e9a66f"/>
-  <rect x="120" y="180" width="430" height="9" fill="#f4efe3"/>
-  <rect x="120" y="230" width="330" height="9" fill="#f4efe3" opacity=".65"/>
-  <rect x="120" y="280" width="380" height="9" fill="#f4efe3" opacity=".4"/>
-  <rect x="120" y="360" width="150" height="44" rx="22" fill="none" stroke="#f4efe3" stroke-width="2"/>
-  <text x="195" y="389" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="17" letter-spacing="3" fill="#f4efe3">BUILD</text>
-  <path d="M170 500l60 40-60 40M260 580h100" fill="none" stroke="#f4efe3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="1090" y="125" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="20" letter-spacing="6" fill="#f4efe3" opacity=".8">ENGINEERING</text>
+  <!-- 右侧组件卡片 -->
+  <g transform="rotate(5 900 330)">
+    <rect x="764" y="170" width="300" height="152" rx="20" fill="#ffffff" stroke="#bdd9f3" stroke-width="2"/>
+    <circle cx="816" cy="222" r="22" fill="#dcecfb"/><circle cx="816" cy="215" r="8" fill="#5b9bd5"/><path d="M800 236c4-9 28-9 32 0" fill="#5b9bd5"/>
+    <rect x="858" y="200" width="150" height="13" rx="6.5" fill="#8fbde8"/><rect x="858" y="224" width="104" height="11" rx="5.5" fill="#cfe3f6"/>
+    <rect x="792" y="268" width="244" height="10" rx="5" fill="#e0eefb"/><rect x="792" y="288" width="180" height="10" rx="5" fill="#e8f3fd"/>
+    <rect x="764" y="352" width="300" height="132" rx="20" fill="#ffffff" stroke="#bdd9f3" stroke-width="2"/>
+    <rect x="792" y="380" width="86" height="24" rx="12" fill="#e5f1fd"/><rect x="812" y="388" width="46" height="8" rx="4" fill="#3b82c4"/>
+    <g fill="#cfe3f6"><rect x="792" y="424" width="244" height="11" rx="5.5"/><rect x="792" y="446" width="200" height="11" rx="5.5"/></g>
+    <rect x="692" y="514" width="200" height="66" rx="16" fill="#e5f1fd" stroke="#a8cdef" stroke-width="2"/>
+    <circle cx="730" cy="547" r="10" fill="#7cb6e8"/><rect x="752" y="535" width="104" height="10" rx="5" fill="#8fbde8"/><rect x="752" y="554" width="70" height="9" rx="4.5" fill="#b7d7f3"/>
+  </g>
+  <g stroke="#3b82c4" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M1092 220v24M1080 232h24"/><path d="M700 116v16M692 124h16"/></g>
+  <path d="M538 92l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#7cb6e8" opacity=".75"/>
+  <text x="86" y="628" font-family="Consolas, 'Courier New', monospace" font-size="18" letter-spacing="6" fill="#4c81b5">DESIGN SYSTEM / 设计系统</text>
 </svg>

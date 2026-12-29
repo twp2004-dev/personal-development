@@ -6,6 +6,7 @@ import { ArrowLeft, ExternalLink, Eye, Save, X } from "lucide-react";
 import { savePostAction } from "@/app/actions/posts";
 import type { ActionState } from "@/lib/action-state";
 import { RichTextEditor } from "@/components/editor/rich-text-editor";
+import { CoverUploadButton } from "@/components/dashboard/cover-uploader";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { FormAlert } from "@/components/ui/feedback";
 import { buttonClasses } from "@/components/ui/button";
@@ -17,7 +18,7 @@ const COVER_PRESETS = [
   { label: "轨道", src: "/covers/orbit.svg" },
   { label: "终端", src: "/covers/terminal.svg" },
   { label: "书页", src: "/covers/book.svg" },
-  { label: "默认", src: "/covers/default.svg" },
+  { label: "品牌", src: "/covers/default.svg" },
 ];
 
 export type PostEditorInitial = {
@@ -261,14 +262,15 @@ export function PostEditor({
               className="field-input"
             />
             {errors.coverImage && <p className="field-error">{errors.coverImage}</p>}
+            <CoverUploadButton purpose="post-cover" onUploaded={setCoverImage} />
             <div className="mt-3 flex flex-wrap gap-1.5">
-              <button type="button" onClick={() => setCoverImage("")} className={cn("rounded-full border px-2.5 py-1 text-[0.72rem] transition-colors", coverImage === "" ? "border-ink bg-ink text-paper" : "border-line text-ink-soft hover:border-ink")}>默认</button>
+              <button type="button" onClick={() => setCoverImage("")} className={cn("rounded-full border px-2.5 py-1 text-[0.72rem] transition-colors", coverImage === "" ? "border-accent/20 bg-accent-soft text-accent" : "border-line text-ink-soft hover:border-accent/50 hover:text-accent")}>默认</button>
               {COVER_PRESETS.map((preset) => (
                 <button
                   key={preset.src}
                   type="button"
                   onClick={() => setCoverImage(preset.src)}
-                  className={cn("rounded-full border px-2.5 py-1 text-[0.72rem] transition-colors", coverImage === preset.src ? "border-ink bg-ink text-paper" : "border-line text-ink-soft hover:border-ink")}
+                  className={cn("rounded-full border px-2.5 py-1 text-[0.72rem] transition-colors", coverImage === preset.src ? "border-accent/20 bg-accent-soft text-accent" : "border-line text-ink-soft hover:border-accent/50 hover:text-accent")}
                 >
                   {preset.label}
                 </button>

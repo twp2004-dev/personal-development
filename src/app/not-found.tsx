@@ -16,8 +16,8 @@ export default function NotFound() {
         你访问的地址可能已被移动、删除，或者从未存在。也许它只是一篇尚未公开的草稿。
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Link href="/" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-paper transition-opacity hover:opacity-90"><ArrowLeft className="h-4 w-4" /> 返回首页</Link>
-        <Link href="/blog" className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"><Compass className="h-4 w-4" /> 去读文章</Link>
+        <Link href="/" className="glass-btn inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm transition-colors hover:bg-accent-hover"><ArrowLeft className="h-4 w-4" /> 返回首页</Link>
+        <Link href="/blog" className="glass-btn inline-flex h-11 items-center gap-2 rounded-full border border-line bg-paper-raised/60 px-5 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent"><Compass className="h-4 w-4" /> 去读文章</Link>
       </div>
     </div>
   );

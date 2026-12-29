@@ -169,7 +169,7 @@ export function RichTextEditor({ initialHtml = "", initialJson = "", onChange }:
             disabled={item.disabled}
             onClick={item.onClick}
             className={cn(
-              "inline-flex h-8 w-8 items-center justify-center rounded-md text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink disabled:opacity-35",
+              "glass-btn inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-ink-soft transition-colors hover:bg-accent-soft/60 hover:text-accent disabled:opacity-35",
               item.active && "bg-accent-soft text-accent",
             )}
           >
@@ -186,10 +186,10 @@ export function RichTextEditor({ initialHtml = "", initialJson = "", onChange }:
             onChange={(event) => setLinkUrl(event.target.value)}
             placeholder="https://example.com"
             aria-label="链接地址"
-            className="h-9 min-w-0 flex-1 rounded-md border border-line bg-paper px-3 text-sm text-ink outline-none focus:border-ink"
+            className="h-9 min-w-0 flex-1 rounded-md border border-line bg-paper px-3 text-sm text-ink outline-none focus:border-accent"
           />
-          <button type="button" onClick={applyLink} className="h-9 rounded-full bg-ink px-4 text-xs font-semibold text-paper">插入链接</button>
-          <button type="button" onClick={() => setLinkOpen(false)} className="h-9 rounded-full px-3 text-xs text-ink-soft hover:text-ink">取消</button>
+          <button type="button" onClick={applyLink} className="glass-btn h-9 rounded-full bg-accent px-4 text-xs font-semibold text-accent-ink hover:bg-accent-hover">插入链接</button>
+          <button type="button" onClick={() => setLinkOpen(false)} className="glass-btn h-9 rounded-full bg-paper-raised/50 px-3 text-xs text-ink-soft hover:text-ink">取消</button>
         </div>
       )}
 
@@ -201,7 +201,7 @@ export function RichTextEditor({ initialHtml = "", initialJson = "", onChange }:
             onChange={(event) => setImageUrl(event.target.value)}
             placeholder="图片地址 https://… 或 /covers/paper.svg"
             aria-label="图片地址"
-            className="h-9 min-w-[12rem] flex-1 rounded-md border border-line bg-paper px-3 text-sm text-ink outline-none focus:border-ink"
+            className="h-9 min-w-[12rem] flex-1 rounded-md border border-line bg-paper px-3 text-sm text-ink outline-none focus:border-accent"
           />
           <input
             type="text"
@@ -209,10 +209,10 @@ export function RichTextEditor({ initialHtml = "", initialJson = "", onChange }:
             onChange={(event) => setImageAlt(event.target.value)}
             placeholder="图片说明（可选）"
             aria-label="图片说明"
-            className="h-9 w-40 rounded-md border border-line bg-paper px-3 text-sm text-ink outline-none focus:border-ink"
+            className="h-9 w-40 rounded-md border border-line bg-paper px-3 text-sm text-ink outline-none focus:border-accent"
           />
-          <button type="button" onClick={applyImage} className="h-9 rounded-full bg-ink px-4 text-xs font-semibold text-paper">插入图片</button>
-          <button type="button" onClick={() => setImageOpen(false)} className="h-9 rounded-full px-3 text-xs text-ink-soft hover:text-ink">取消</button>
+          <button type="button" onClick={applyImage} className="glass-btn h-9 rounded-full bg-accent px-4 text-xs font-semibold text-accent-ink hover:bg-accent-hover">插入图片</button>
+          <button type="button" onClick={() => setImageOpen(false)} className="glass-btn h-9 rounded-full bg-paper-raised/50 px-3 text-xs text-ink-soft hover:text-ink">取消</button>
         </div>
       )}
 

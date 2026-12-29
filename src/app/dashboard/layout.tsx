@@ -25,7 +25,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="mb-3 hidden items-center gap-3 rounded-xl border border-line bg-paper-raised px-3.5 py-3 lg:flex">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-serif text-sm font-bold text-paper">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft font-serif text-sm font-bold text-accent">
               {initials(user.name)}
             </span>
             <span className="min-w-0">

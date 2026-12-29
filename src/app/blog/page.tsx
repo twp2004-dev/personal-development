@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PenLine, Search, X } from "lucide-react";
 import { prisma } from "@/lib/db";
-import { PostCard } from "@/components/post-card";
-import { Pagination } from "@/components/pagination";
+import { PostRow } from "@/components/post-row";
+import { BreadcrumbPager } from "@/components/breadcrumb-pager";
 import { EmptyState } from "@/components/ui/feedback";
 import { firstParam, pageRange, parsePage } from "@/lib/utils";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 10;
 
 const postInclude = {
   category: { select: { name: true, slug: true } },
   tags: { include: { tag: { select: { name: true, slug: true } } } },
+  author: { select: { name: true, image: true } },
+  _count: { select: { comments: { where: { status: "APPROVED" as const } }, likes: true } },
 } as const;
 
 export const metadata: Metadata = {
@@ -36,7 +38,7 @@ export default async function BlogPage({
     ...(tagSlug ? { tags: { some: { tag: { slug: tagSlug } } } } : {}),
   };
 
-  const [{ total, page, totalPages, skip }, activeCategory, activeTag] = await Promise.all([
+  const [{ total, page, skip }, activeCategory, activeTag] = await Promise.all([
     prisma.post.count({ where }).then((count) => pageRange(count, requestedPage, PAGE_SIZE)),
     categorySlug ? prisma.category.findUnique({ where: { slug: categorySlug }, select: { name: true, slug: true } }) : null,
     tagSlug ? prisma.tag.findUnique({ where: { slug: tagSlug }, select: { name: true, slug: true } }) : null,
@@ -73,7 +75,7 @@ export default async function BlogPage({
         </div>
         <Link
           href="/search"
-          className="inline-flex h-11 w-full items-center gap-2.5 rounded-full border border-line bg-paper-raised px-5 text-sm text-ink-faint transition-colors hover:border-ink hover:text-ink sm:w-72"
+          className="glass-btn inline-flex h-11 w-full items-center gap-2.5 rounded-full bg-paper-raised/60 px-5 text-sm text-ink-faint shadow-[0_10px_28px_-24px_rgba(27,76,134,0.5)] transition-colors hover:border-accent/50 hover:text-accent sm:w-72"
         >
           <Search className="h-4 w-4" /> 搜索文章…
         </Link>
@@ -85,9 +87,9 @@ export default async function BlogPage({
             <div className="mb-7 flex flex-wrap items-center gap-2.5 text-sm">
               <span className="text-ink-faint">当前筛选</span>
               {categorySlug && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-medium text-paper">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/15 bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
                   分类：{activeCategory?.name ?? categorySlug}
-                  <Link href={tagSlug ? `/blog?tag=${tagSlug}` : "/blog"} aria-label="移除分类筛选" className="rounded-full p-0.5 hover:bg-paper/20"><X className="h-3 w-3" /></Link>
+                  <Link href={tagSlug ? `/blog?tag=${tagSlug}` : "/blog"} aria-label="移除分类筛选" className="rounded-full p-0.5 hover:bg-accent/15"><X className="h-3 w-3" /></Link>
                 </span>
               )}
               {tagSlug && (
@@ -102,13 +104,21 @@ export default async function BlogPage({
 
           {posts.length > 0 ? (
             <>
-              <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2">
+              <div className="flex flex-col gap-4">
                 {posts.map((post, index) => (
-                  <PostCard key={post.id} post={post} index={index} priority={index < 2} />
+                  <PostRow key={post.id} post={post} index={index} priority={index < 2} />
                 ))}
               </div>
-              <div className="mt-14">
-                <Pagination page={page} totalPages={totalPages} total={total} basePath="/blog" query={filterQuery} />
+              <div className="mt-8">
+                <BreadcrumbPager
+                  crumbs={[{ label: "首页", href: "/" }, { label: "文章列表", href: "/blog" }, { label: activeCategory?.name ?? (activeTag ? `#${activeTag.name}` : "全部文章") }]}
+                  label={activeCategory?.name ?? (activeTag ? `#${activeTag.name}` : "全部文章")}
+                  page={page}
+                  total={total}
+                  pageSize={PAGE_SIZE}
+                  basePath="/blog"
+                  query={filterQuery}
+                />
               </div>
             </>
           ) : (
@@ -118,9 +128,9 @@ export default async function BlogPage({
               description={hasFilter ? "换一个分类或标签看看，或者清除筛选浏览全部文章。" : "第一篇文章正在路上。可以先去看看项目作品。"}
               action={
                 hasFilter ? (
-                  <Link href="/blog" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-sm font-semibold text-paper hover:opacity-90">查看全部文章</Link>
+                  <Link href="/blog" className="glass-btn inline-flex h-10 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm hover:bg-accent-hover">查看全部文章</Link>
                 ) : (
-                  <Link href="/projects" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-sm font-semibold text-paper hover:opacity-90">浏览项目</Link>
+                  <Link href="/projects" className="glass-btn inline-flex h-10 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm hover:bg-accent-hover">浏览项目</Link>
                 )
               }
             />
@@ -133,9 +143,9 @@ export default async function BlogPage({
             {liveCategories.length > 0 ? (
               <ul className="mt-4 space-y-1">
                 <li>
-                  <Link href={tagSlug ? `/blog?tag=${tagSlug}` : "/blog"} className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${!categorySlug ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink"}`}>
+                  <Link href={tagSlug ? `/blog?tag=${tagSlug}` : "/blog"} className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${!categorySlug ? "bg-accent-soft font-semibold text-accent" : "text-ink-soft hover:bg-accent-soft/60 hover:text-accent"}`}>
                     <span>全部文章</span>
-                    <span className={`text-xs tabular-nums ${!categorySlug ? "text-paper/60" : "text-ink-faint"}`}>{categories.reduce((s, c) => s + c._count.posts, 0)}</span>
+                    <span className={`text-xs tabular-nums ${!categorySlug ? "text-accent/70" : "text-ink-faint"}`}>{categories.reduce((s, c) => s + c._count.posts, 0)}</span>
                   </Link>
                 </li>
                 {liveCategories.map((category) => {
@@ -143,9 +153,9 @@ export default async function BlogPage({
                   const href = `/blog?category=${category.slug}${tagSlug ? `&tag=${tagSlug}` : ""}`;
                   return (
                     <li key={category.id}>
-                      <Link href={href} aria-current={active ? "true" : undefined} className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${active ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink"}`}>
+                      <Link href={href} aria-current={active ? "true" : undefined} className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${active ? "bg-accent-soft font-semibold text-accent" : "text-ink-soft hover:bg-accent-soft/60 hover:text-accent"}`}>
                         <span>{category.name}</span>
-                        <span className={`text-xs tabular-nums ${active ? "text-paper/60" : "text-ink-faint"}`}>{category._count.posts}</span>
+                        <span className={`text-xs tabular-nums ${active ? "text-accent/70" : "text-ink-faint"}`}>{category._count.posts}</span>
                       </Link>
                     </li>
                   );
@@ -164,9 +174,9 @@ export default async function BlogPage({
                   const active = tag.slug === tagSlug;
                   const href = `/blog?${categorySlug ? `category=${categorySlug}&` : ""}tag=${tag.slug}`;
                   return (
-                    <Link key={tag.id} href={href} aria-current={active ? "true" : undefined} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors ${active ? "border-accent bg-accent text-accent-ink" : "border-line bg-paper-raised text-ink-soft hover:border-accent hover:text-accent"}`}>
+                    <Link key={tag.id} href={href} aria-current={active ? "true" : undefined} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors ${active ? "border-accent/20 bg-accent-soft font-semibold text-accent" : "border-line bg-paper-raised text-ink-soft hover:border-accent/40 hover:bg-accent-soft/50 hover:text-accent"}`}>
                       #{tag.name}
-                      <span className={`tabular-nums ${active ? "text-accent-ink/65" : "text-ink-faint"}`}>{tag._count.posts}</span>
+                      <span className={`tabular-nums ${active ? "text-accent/70" : "text-ink-faint"}`}>{tag._count.posts}</span>
                     </Link>
                   );
                 })}

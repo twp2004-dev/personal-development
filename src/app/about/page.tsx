@@ -4,7 +4,7 @@ import { ArrowUpRight, BookOpen, Code2, FolderGit2, Mail, MapPin, PenLine, Users
 import { GithubIcon } from "@/components/github-icon";
 import { prisma } from "@/lib/db";
 import { getSiteSettings } from "@/lib/settings";
-import { isSafeHttpUrl, initials } from "@/lib/utils";
+import { isSafeHttpUrl } from "@/lib/utils";
 import { buttonClasses } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -37,11 +37,12 @@ export default async function AboutPage() {
 
   return (
     <div>
-      <section className="border-b border-line">
-        <div className="wrap grid gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center">
-          <div className="max-w-2xl">
+      <section className="relative overflow-hidden border-b border-line">
+        <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0" />
+        <div className="wrap relative py-14 sm:py-20">
+          <div>
             <p className="eyebrow">About · 关于</p>
-            <h1 className="mt-5 text-balance font-serif text-[2.5rem] font-bold leading-[1.18] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 max-w-2xl text-balance font-serif text-[2.5rem] font-bold leading-[1.18] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
               {settings.authorName}
             </h1>
             <p className="mt-5 font-serif text-xl leading-9 text-ink-soft sm:text-2xl">
@@ -61,21 +62,6 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-sm">
-            <div aria-hidden="true" className="absolute -left-3 -top-3 h-full w-full rounded-3xl border border-line bg-paper-deep" />
-            <div className="relative overflow-hidden rounded-3xl border border-ink/10 bg-ink p-8 text-paper">
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-14 -right-4 select-none font-mono text-[10rem] font-black leading-none tracking-[-0.16em] text-paper/[0.07]">&lt;/&gt;</div>
-              <div className="relative flex items-center justify-between">
-                <span className="font-serif text-5xl font-bold tracking-tight">{initials(settings.authorName)}</span>
-                <span className="rounded-full border border-paper/20 px-3 py-1 text-[0.68rem] tracking-[0.12em] text-paper/60">个人博客</span>
-              </div>
-              <div className="relative mt-16 border-t border-paper/15 pt-5">
-                <p className="font-serif text-2xl font-bold leading-snug">{settings.authorName}</p>
-                <p className="mt-1.5 text-sm text-paper/60">{settings.authorBio}</p>
-                <p className="mt-5 text-[0.68rem] uppercase tracking-[0.2em] text-paper/40">{settings.siteName} · EST. 2026</p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -96,7 +82,7 @@ export default async function AboutPage() {
 
             <div className="mt-11 flex flex-wrap gap-3">
               {email && (
-                <a href={`mailto:${email}`} className={buttonClasses({ variant: "secondary" })}><Mail className="h-4 w-4" /> 联系我</a>
+                <a href={`mailto:${email}`} className={buttonClasses({ variant: "primary" })}><Mail className="h-4 w-4" /> 联系我</a>
               )}
               {github && (
                 <a href={github} target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "outline" })}><GithubIcon className="h-4 w-4" /> GitHub <ArrowUpRight className="h-3.5 w-3.5" /></a>

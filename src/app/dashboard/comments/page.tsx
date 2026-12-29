@@ -111,9 +111,9 @@ export default async function DashboardCommentsPage({
       <div className="flex flex-col gap-3 rounded-xl border border-line bg-paper-raised p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-1.5">
           {tabs.map((item) => (
-            <Link key={item.value || "all"} href={tabHref(item.value)} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors", tab === item.value ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink")}>
+            <Link key={item.value || "all"} href={tabHref(item.value)} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors", tab === item.value ? "bg-accent-soft text-accent" : "text-ink-soft hover:bg-accent-soft/60 hover:text-accent")}>
               {item.label}
-              <span className={cn("rounded-full px-1.5 py-0.5 text-[0.64rem]", tab === item.value ? "bg-paper/20 text-paper" : "bg-ink/5 text-ink-faint")}>{item.count}</span>
+              <span className={cn("rounded-full px-1.5 py-0.5 text-[0.64rem]", tab === item.value ? "bg-paper-raised/80 text-accent" : "bg-accent-soft text-accent")}>{item.count}</span>
             </Link>
           ))}
         </div>

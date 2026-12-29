@@ -1,15 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
-  <defs><radialGradient id="bg" cx="70%" cy="40%" r="80%"><stop offset="0" stop-color="#263956"/><stop offset="1" stop-color="#121a2b"/></radialGradient></defs>
-  <rect width="1200" height="675" fill="url(#bg)"/>
-  <g fill="none" stroke="#e9d5ab" stroke-opacity=".35" stroke-width="2">
-    <circle cx="800" cy="320" r="90"/><circle cx="800" cy="320" r="160"/><circle cx="800" cy="320" r="240"/><circle cx="800" cy="320" r="330"/>
+  <defs>
+    <radialGradient id="orbitBg" cx="70%" cy="46%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef7ff"/><stop offset="1" stop-color="#d8eafc"/></radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#orbitBg)"/>
+  <g fill="none" stroke="#a9cdee">
+    <circle cx="850" cy="320" r="268" stroke-width="1.6" opacity=".55" stroke-dasharray="3 11"/>
+    <circle cx="850" cy="320" r="212" stroke-width="2" opacity=".7"/>
+    <circle cx="850" cy="320" r="158" stroke-width="2" opacity=".85"/>
+    <circle cx="850" cy="320" r="104" stroke-width="2" opacity=".95"/>
   </g>
-  <circle cx="800" cy="320" r="64" fill="#e59e6c"/>
-  <circle cx="1020" cy="140" r="16" fill="#e9d5ab"/>
-  <circle cx="560" cy="490" r="9" fill="#8db4a0"/>
-  <circle cx="980" cy="500" r="11" fill="#b4452b"/>
-  <g fill="#e9d5ab"><circle cx="140" cy="110" r="2.5"/><circle cx="260" cy="210" r="2"/><circle cx="390" cy="90" r="2"/><circle cx="470" cy="310" r="2.5"/><circle cx="1100" cy="330" r="2"/><circle cx="620" cy="130" r="2"/><circle cx="180" cy="560" r="2"/></g>
-  <text x="90" y="350" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#f1ead9">Design</text>
-  <text x="94" y="404" font-family="'Segoe UI', sans-serif" font-size="22" letter-spacing="10" fill="#e9d5ab" opacity=".85">&amp; AESTHETICS</text>
-  <rect x="94" y="440" width="70" height="5" fill="#e59e6c"/>
+  <circle cx="850" cy="320" r="60" fill="#cfe5f9"/>
+  <circle cx="850" cy="320" r="46" fill="#9cc8ee"/>
+  <circle cx="850" cy="320" r="30" fill="#3b82c4"/>
+  <circle cx="850" cy="320" r="30" fill="none" stroke="#ffffff" stroke-width="3" opacity=".7"/>
+  <circle cx="850" cy="320" r="16" fill="#ffffff" opacity=".28"/>
+  <!-- 行星 -->
+  <circle cx="1010" cy="178" r="16" fill="#3b82c4"/><circle cx="1010" cy="178" r="26" fill="none" stroke="#3b82c4" stroke-width="1.5" opacity=".35"/>
+  <circle cx="666" cy="236" r="11" fill="#7cb6e8"/><circle cx="666" cy="236" r="20" fill="none" stroke="#7cb6e8" stroke-width="1.5" opacity=".4"/>
+  <circle cx="974" cy="464" r="9" fill="#9cc8ee"/>
+  <circle cx="692" cy="430" r="7" fill="#2f6fb0"/>
+  <circle cx="1060" cy="300" r="5" fill="#5b9bd5"/>
+  <circle cx="850" cy="58" r="6" fill="#b3d6f4"/>
+  <g fill="#ffffff"><circle cx="750" cy="152" r="3"/><circle cx="1090" cy="220" r="2.6"/><circle cx="946" cy="556" r="3"/><circle cx="606" cy="330" r="2.4"/></g>
+  <g stroke="#7cb6e8" stroke-width="2.4" stroke-linecap="round" opacity=".7"><path d="M1128 112v18M1119 121h18"/><path d="M618 486v14M611 493h14"/></g>
+  <text x="86" y="268" font-family="Consolas, 'Courier New', monospace" font-size="19" letter-spacing="6" fill="#4c81b5">ORBIT / 思考的轨道</text>
+  <text x="82" y="356" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="80" font-weight="700" fill="#15395f">Ideas in</text>
+  <text x="82" y="442" font-family="'Segoe UI', 'Microsoft YaHei', Arial, sans-serif" font-size="80" font-weight="700" fill="#2f6fb0">orbit<tspan fill="#15395f">.</tspan></text>
+  <text x="86" y="500" font-family="'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="23" fill="#5a7c9d">一个想法吸引另一个，慢慢连成自己的星系。</text>
 </svg>

@@ -14,27 +14,28 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Prisma 7 · PostgreSQL
 
 ## 项目简介
 
-杨桃coding 是按照《个人博客网站完整开发执行方案》实现的个人博客：前台采用「象牙纸色 + 朱红 + 宋体大标题」的编辑式排版，支持深色模式与移动端；后台提供富文本写作、项目作品集、评论审核、用户与站点设置等完整运营能力。品牌标识以深松绿徽章承载金色杨桃切面，切面中央的 `</>` 代码符号呼应“杨桃 + coding”。
+杨桃coding 是按照《个人博客网站完整开发执行方案》实现的个人博客：前台采用「玻璃质感 · 柔光底」视觉——柔和的暖橙与冷蓝光晕铺在 `#EAF0F6` 浅底上，浮层是带模糊与高光的半透明玻璃卡面，所有读者可点的按钮统一为玻璃质感，主色为暖橙 `#CC4520`、以蓝 `#2B6CB0` 点缀；顶部导航带共享弹簧指示条与快捷抽屉动效，支持深色模式、减少动态效果设置与移动端。文章列表采用 CSDN 式的行式卡片（标题、摘要与右侧封面），列表分页使用带面包屑导航的 Pager。后台提供富文本写作、项目作品集、评论审核、用户与站点设置等完整运营能力，并支持本地图片上传。品牌标识以深松绿徽章承载金色杨桃切面，切面中央的 `</>` 代码符号呼应“杨桃 + coding”。
 
 ## 功能一览
 
 | 模块 | 已实现的功能 |
 | --- | --- |
+| 界面风格 | 玻璃质感 · 柔光底：浅色底面 `#EAF0F6`、玻璃卡面、暖橙主色 `#CC4520` 与蓝 `#2B6CB0` 点缀；读者按钮、工具栏、输入框与弹层统一玻璃质感并保留毛玻璃模糊、高光与按压动效；深色模式自动适配 |
 | 首页 | 首屏 Hero 与站点数据、本期推荐、最近文章、分类入口、热门标签、精选项目、作者介绍与加入社区引导 |
-| 文章 | 分页列表、分类与标签筛选、分类/标签归档页、详情页（自动目录锚点、阅读进度条、阅读量、代码块排版、作者卡、相关文章） |
-| 作品集 | 公开项目列表、按技术栈筛选、项目详情、访问演示与仓库链接、点赞 |
+| 文章 | CSDN 风格行式列表（每页 10 篇，标题/摘要/作者/分类/阅读时长/阅读量/评论与点赞数/右侧封面）、分页器（面包屑回退、范围计数、页码与上下页、当前页弹跳）、分类与标签筛选、分类/标签归档页、详情页（自动目录锚点、阅读进度条、阅读量、代码块排版、作者卡、相关文章） |
+| 作品集 | 公开项目列表（每页 4 个，带面包屑分页）、按技术栈筛选、项目详情、访问演示与仓库链接、点赞 |
 | 搜索 | 站内搜索文章与项目（标题/摘要/正文/标签/技术栈），热门标签推荐，无结果空状态 |
 | 关于与 SEO | 关于页（站点设置驱动）、联系邮箱、sitemap.xml、robots.txt、canonical、Open Graph、Twitter Card、JSON-LD 结构化数据 |
-| 读者账号 | 注册、登录、退出、个人资料、修改密码、头像首字母卡片 |
-| 读者互动 | 点赞、收藏、发表评论与回复、举报评论；个人中心查看我的收藏/点赞/评论及审核状态 |
+| 读者账号 | 注册、登录、退出、个人中心、独立资料编辑页 `/profile/edit`（编辑昵称与简介、修改密码、点击或拖选本地图片上传头像、恢复默认头像） |
+| 读者互动 | 点赞、收藏、发表评论与回复、举报评论；个人中心展示最近阅读、最近点赞、最近评论与我的收藏（最近阅读在登录状态下打开文章时自动记录，对同一篇文章更新时间） |
 | 后台概览 | 已发布文章、草稿、项目、待审评论、待处理举报、用户、点赞、收藏等统计，最近内容与待办 |
-| 文章管理 | TipTap 富文本编辑器（标题、列表、引用、链接、图片、代码块、分隔线等）、工具栏、预览、保存为草稿/发布、撤回、归档、删除、自动拼音 Slug、封面预设、标签与分类、精选标记 |
-| 项目管理 | 新建/编辑/发布/下架/删除项目，技术栈标签、演示与仓库链接、排序、精选标记、发布时间 |
+| 文章管理 | TipTap 富文本编辑器（标题、列表、引用、链接、图片、代码块、分隔线等）、工具栏、预览、保存为草稿/发布、撤回、归档、删除、自动拼音 Slug、封面预设或本地上传封面图、标签与分类、精选标记 |
+| 项目管理 | 新建/编辑/发布/下架/删除项目，技术栈标签、演示与仓库链接、排序、精选标记、发布时间、预设封面或本地上传封面图 |
 | 评论管理 | 按状态筛选（全部/待审核/已公开/已隐藏/举报）、关键词搜索、通过/隐藏/退回待审、处理举报、永久删除评论（级联清理回复与举报） |
 | 用户管理 | 搜索用户、按角色筛选、分页、修改角色（USER / ADMIN），不能修改自己的角色 |
 | 分类与标签 | 新建、编辑、删除分类与标签，查看文章数量，删除分类后文章保留为未分类 |
 | 站点设置 | 站点名称、标语、描述、首屏文案、作者信息、关于内容、主/备用联系邮箱、GitHub/Twitter、页脚文案等 15 项配置 |
-| 安全与工程 | 密码 bcrypt 哈希、Auth.js JWT 会话、服务端权限校验、HTML 白名单净化、Zod 校验、登录失败限制、评论频率限制、审计日志、演示数据 Seed、Prisma 迁移、单元测试与 Playwright 端到端测试 |
+| 安全与工程 | 密码 bcrypt 哈希、Auth.js JWT 会话、服务端权限校验、HTML 白名单净化、Zod 校验、登录失败限制、评论频率限制、审计日志、本地图片上传（5MB 以内、按文件头识别 JPG/PNG/WebP/GIF、UUID 文件名）、演示数据 Seed、Prisma 迁移、单元测试与 Playwright 端到端测试 |
 
 | 首页 | 后台概览 |
 | --- | --- |
@@ -48,12 +49,16 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Prisma 7 · PostgreSQL
 | --- | --- |
 | ![项目作品集](docs/screenshots/projects.png) | ![移动端文章页](docs/screenshots/article-mobile.png) |
 
+| 个人主页 | 编辑个人资料 |
+| --- | --- |
+| ![个人主页](docs/screenshots/profile.png) | ![编辑个人资料](docs/screenshots/profile-edit.png) |
+
 ## 技术栈
 
 | 类别 | 选型 |
 | --- | --- |
 | 框架 | Next.js 16.5.3（App Router、Turbopack、Server Actions）、React 19.3.1、TypeScript 5 |
-| 样式与 UI | Tailwind CSS 4.3.3、Noto Serif SC 中文字体、lucide-react 图标、next-themes 深色模式 |
+| 样式与 UI | Tailwind CSS 4.3.3、玻璃质感 · 柔光底视觉（浅色底 `#EAF0F6`、毛玻璃卡面与高光、暖橙主色 `#CC4520` + 蓝 `#2B6CB0` 点缀，深色模式为深蓝底暖橙高亮）、PingFang / HarmonyOS / 微软雅黑无衬线字体栈、lucide-react 图标、next-themes 深色模式 |
 | 数据库 | PostgreSQL 18.7（Windows 服务，端口 5432）、Prisma 7.10.1（driver adapter：@prisma/adapter-pg） |
 | 认证 | Auth.js / NextAuth v5 beta（Credentials + JWT）、bcryptjs |
 | 编辑器 | TipTap 3.35.3（StarterKit、Image、Placeholder） |
@@ -113,11 +118,11 @@ PostgreSQL 18.7 已安装为 Windows 系统服务 `postgresql-x64-18`，启动�
 
 | 角色 | 邮箱 | 密码 | 说明 |
 | --- | --- | --- | --- |
-| 管理员 / 站长 | `admin@example.com` | `Admin123456!` | 可进入 `/dashboard` 管理内容、评论、用户与设置 |
+| 管理员 / 站长 | `admin@example.com` | `Admin123456!` | Seed 默认管理员，可进入 `/dashboard` 管理内容、评论、用户与设置 |
 | 普通读者 | `reader@example.com` | `Reader123456!` | 可点赞、收藏、评论、举报 |
 | 普通读者 | `reader2@example.com` | `Reader123456!` | 演示读者账号 |
 
-以上是本机 `.env` 当前使用的演示口令，**仅用于本地体验**。正式使用前请修改 `.env` 中的 `ADMIN_PASSWORD`、`DEMO_PASSWORD`，修改管理员邮箱请同时调整 `ADMIN_EMAIL`，然后运行 `npm run db:seed`（Seed 会重置这三个演示账号的密码，并幂等更新演示内容）。
+以上是 Seed 在全新数据库上创建的演示账号与 `.env` 中当前配置的演示口令，**仅用于本地体验**。本机现有数据库中，`admin@example.com`（林墨）已被项目所有者调整为普通读者，其密码以站内最后一次修改为准；当前实际管理员是 `2162603266@qq.com`（tian），可登录后在后台「用户管理」中调整角色。正式使用前请修改 `.env` 中的 `ADMIN_PASSWORD`、`DEMO_PASSWORD`，修改管理员邮箱请同时调整 `ADMIN_EMAIL`，然后运行 `npm run db:seed`（Seed 会重置这三个演示账号的密码，并幂等更新演示内容）。
 
 ### 从零搭建（配置新环境）
 
@@ -183,16 +188,18 @@ PostgreSQL 18.7 已安装为 Windows 系统服务 `postgresql-x64-18`，启动�
 ```powershell
 npm run lint        # ESLint
 npm run typecheck   # TypeScript
-npm test            # 7 个测试文件 / 39 条单元测试
+npm test            # 9 个测试文件 / 49 条单元测试
 npm run build       # 生产构建
-npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
+npm run test:e2e    # 5 个 spec / 15 条 Playwright 端到端测试
 ```
 
-- **单元测试**（`tests/unit`）：Sanitize 与 XSS、Zod 校验规则、拼音 Slug 与唯一 Slug、标签与技术栈解析、分页/时间/URL 安全工具、内存限流、文章目录生成。
+- **单元测试**（`tests/unit`）：Sanitize 与 XSS、Zod 校验规则、拼音 Slug 与唯一 Slug、标签与技术栈解析、分页/时间/URL 安全工具、内存限流、文章目录生成、图片上传规则（文件头识别/角色权限/5MB 上限）、面包屑分页器与文章/项目分页范围。
 - **端到端测试**（`tests/e2e`）：
   - `public.spec.ts`：首页、文章与分类/标签归档、草稿不可访问、项目技术筛选、站内搜索、关于页、sitemap/robots、后台访问控制；
   - `interaction.spec.ts`：新读者注册、点赞、收藏、评论待审核、管理员审核公开、前台可见、管理员永久删除评论；
-  - `admin.spec.ts`：管理员富文本新建/预览/发布/搜索/编辑/删除文章，新建/预览/发布/技术筛选/删除项目。
+  - `admin.spec.ts`：管理员富文本新建/预览/发布/搜索/编辑/删除文章，新建/预览/发布/技术筛选/删除项目；
+  - `brand.spec.ts`：杨桃coding 品牌标识、双联系邮箱、页脚社交图标与注册/登录字段图标不遮挡；
+  - `features.spec.ts`：文章每页 10 篇 / 项目每页 4 个的分页、面包屑回退与上下页、当前页弹跳动效；读者编辑资料、上传本地头像、头像经 `/uploads/...` 正常访问并恢复默认头像。
 - **E2E 运行须知**：需要项目已 `npm run build`，且 PostgreSQL 正在运行。Playwright 会复用 `http://127.0.0.1:3000` 上已运行的服务；如果该端口没有服务，会按配置自动执行 `npm run start -- -p 3000`。默认使用系统已安装的 Chrome（`channel: chrome`），可通过 `E2E_BASE_URL`、`PLAYWRIGHT_CHANNEL` 覆盖；使用其它 Chromium 时可执行 `npx playwright install chromium` 并设置 `PLAYWRIGHT_CHANNEL=chromium`。测试数据均带唯一后缀与标记（`@e2e.example.com`、`E2E-测试文章-`、`E2E-测试项目-`、`E2E-COMMENT-`），每个 spec 结束后自动清理。
 
 ## 项目结构
@@ -200,15 +207,15 @@ npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
 ```text
 个人博客AI开发/
 ├─ prisma/
-│  ├─ schema.prisma              # User / Post / Project / Comment / 举报 / 点赞 / 收藏 / 分类 / 标签 / 设置 / 审计日志
-│  ├─ migrations/                # 初始迁移 + Post.viewCount 迁移
+│  ├─ schema.prisma              # User / Post / Project / Comment / 举报 / 点赞 / 收藏 / 分类 / 标签 / 设置 / 阅读历史 / 审计日志
+│  ├─ migrations/                # 初始迁移 + Post.viewCount + ReadingHistory 迁移
 │  └─ seed.ts                    # 演示数据（幂等 upsert）
 ├─ scripts/
 │  ├─ start-db.ps1               # 启动本机 PostgreSQL（幂等）
 │  └─ stop-db.ps1                # 停止本机 PostgreSQL
 ├─ public/
 │  ├─ covers/                    # 6 张预设文章/项目封面 SVG
-│  └─ uploads/                   # 本地图片上传预留目录
+│  └─ uploads/                   # 本地图片上传目录（仅 .gitkeep 入库，运行时写入）
 ├─ docs/screenshots/             # README 使用的页面截图
 ├─ src/
 │  ├─ app/
@@ -220,14 +227,15 @@ npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
 │  │  ├─ search/                 # 站内搜索
 │  │  ├─ about/                  # 关于页
 │  │  ├─ login/ register/        # 登录、注册
-│  │  ├─ profile/                # 个人中心
+│  │  ├─ profile/                # 个人中心与 /profile/edit 独立编辑页
 │  │  ├─ dashboard/              # 后台概览、文章、项目、评论、用户、分类标签、设置
 │  │  ├─ actions/                # Server Actions：认证、文章、项目、互动、后台管理
-│  │  ├─ api/                    # /api/auth、/api/preview、/api/posts/[id]/view
+│  │  ├─ uploads/[name]/         # 运行时读取 public/uploads 图片的 Route Handler
+│  │  ├─ api/                    # /api/auth、/api/upload、/api/preview、/api/posts/[id]/view
 │  │  ├─ sitemap.ts robots.ts    # SEO
 │  │  └─ globals.css             # 主题变量与 .prose-editorial 排版
-│  ├─ components/                # 前台组件、编辑器、后台表单与通用 UI
-│  ├─ lib/                       # db、auth、settings、sanitize、validation、slug、toc、rate-limit 等
+│  ├─ components/                # 前台组件（含 breadcrumb-pager.tsx、post-row.tsx、avatar-uploader.tsx）、编辑器、后台表单（含 cover-uploader.tsx）与通用 UI
+│  ├─ lib/                       # db、auth、settings、sanitize、validation、slug、toc、upload、rate-limit 等
 │  ├─ generated/prisma/          # 生成的 Prisma Client（已提交，便于离线启动）
 │  └─ auth.ts
 ├─ tests/
@@ -242,7 +250,7 @@ npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
 ## 数据库与迁移
 
 - 数据模型定义在 `prisma/schema.prisma`，Prisma 配置在 `prisma.config.ts`。
-- 迁移目录包含 `20261228000000_init`（初始化全部表）与 `20261228000001_add_post_view_count`（文章阅读量字段）。
+- 迁移目录包含 `20261228000000_init`（初始化全部表）、`20261228000001_add_post_view_count`（文章阅读量字段）与 `20261229220000_add_reading_history`（新增 `ReadingHistory` 表，用于个人主页的「最近阅读」，按用户+文章唯一，重复阅读更新时间）。
 - 本地开发修改 schema 后：`npm run db:migrate -- --name <迁移名>`，再 `npm run db:generate`。
 - 已有数据库升级：`npm run db:deploy`；仅需同步 schema 的原型阶段可使用 `npm run db:push`。
 - 重复运行 `npm run db:seed` 不会产生重复数据，也不会重置已发布文章的阅读量。
@@ -254,6 +262,7 @@ npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
 - 文章富文本在保存前与展示前均经 `sanitize-html` 白名单净化：移除 `script`/`iframe`/事件属性，阻断 `javascript:`、`data:` 与协议相对链接；外链自动加 `rel="noopener noreferrer nofollow"` 与 `target="_blank"`。
 - 登录失败限制（同一账号 15 分钟内最多 5 次）、评论频率限制（10 分钟内最多 5 条、60 秒内不可重复）、输入长度与格式由 Zod 统一校验。
 - 项目演示/仓库链接、用户填写的图片地址等均校验为 `http(s)` 协议。
+- 本地图片上传：仅登录用户可上传头像，仅管理员可上传文章/项目封面；单张不超过 5MB，服务端按文件头识别 JPG、PNG、WebP、GIF（不信任扩展名与声明的 MIME），以随机 UUID 文件名写入 `public/uploads`，并通过 `/uploads/[name]` Route Handler 读取（生产模式 `next start` 不会自动暴露构建后新增的 public 文件）；未登录返回 401。
 - 速率限制为单进程内存实现，适合本地与单实例部署。
 
 ## 部署预留
@@ -263,7 +272,7 @@ npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
 1. 准备托管 PostgreSQL（如云数据库），将连接串写入生产环境变量 `DATABASE_URL`；
 2. 设置生产域名 `NEXT_PUBLIC_SITE_URL`、强随机 `AUTH_SECRET`、`AUTH_TRUST_HOST=true`，删除或替换演示账号口令；
 3. 在部署环境执行 `npm ci`、`npm run db:deploy`（需要时 `npm run db:seed` 初始化首位管理员）、`npm run build`，再用 `npm run start` 或进程管理器（PM2 / systemd / Docker）运行；也可部署到支持 Next.js App Router 的平台，注意 Server Actions、Prisma adapter-pg 与数据库网络可达性；
-4. 注意：内存限流与内存速率限制在多实例下无法共享，需替换为 Redis 等集中存储；本地图片上传尚未实现，目前封面使用预设 SVG 或外部图片 URL，`public/uploads` 为后续预留。
+4. 注意：内存限流与内存速率限制在多实例下无法共享，需替换为 Redis 等集中存储；本地上传的图片保存在应用目录 `public/uploads`，部署到云平台时需要可写的持久化磁盘（或将其替换为对象存储 / CDN），多实例共享上传目录也需使用共享存储。
 
 ## 版本号与发布规范
 
@@ -287,6 +296,7 @@ npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
   | --- | --- | --- |
   | 1.0.0 | `v1.0` | 墨与码个人博客第一版 |
   | 1.1.0 | `v1.1` | 杨桃coding 品牌更新与修复；迁移到 PostgreSQL 18.7 Windows 自动启动服务 |
+  | 1.2.0 | `v1.2` | 玻璃质感 · 柔光底界面改版；CSDN 式文章行列表与面包屑分页；个人主页最近阅读/点赞/评论；独立资料编辑页与本地头像/封面图片上传 |
 
 ## VS Code 开发
 
@@ -305,6 +315,8 @@ npm run test:e2e    # 4 个 spec / 13 条 Playwright 端到端测试
 
 - **Next.js 16 流式渲染**：草稿/不存在内容、未登录访问后台等场景在响应中可能先返回 HTTP 200，再由页面内容呈现 404 或跳转登录页；页面最终内容与跳转是正确的，端到端测试按最终 URL 与页面内容断言。
 - 本地 PostgreSQL 18.7 已注册为 Windows 自动启动服务 `postgresql-x64-18`，无需每次手动启动数据库；若在「服务」中手动停止了它，可运行 `npm run db:start`（需要时用管理员 PowerShell）或在「服务」管理器中重新启动。
+- 本地上传的图片保存在 `public/uploads`（已在 `.gitignore` 中忽略，仅保留 `.gitkeep`），不会随 Git 提交；备份或迁移时请单独备份该目录。
+- 「最近阅读」仅在登录状态下打开已发布文章时记录；升级已有数据库后请执行 `npm run db:deploy` 应用 `ReadingHistory` 迁移。
 - 第二阶段可选能力（本版未实现）：邮箱验证、找回密码、第三方登录、RSS/Atom 订阅、本地图片上传与管理、定时发布、更细的访问统计与编辑器增强。
 - 演示图片与内容均为演示用途，可在后台直接编辑替换。
 

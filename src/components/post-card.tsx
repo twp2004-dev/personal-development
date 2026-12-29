@@ -35,7 +35,7 @@ export function PostCard({ post, index = 0, priority = false }: { post: PostCard
           className="object-cover"
         />
         {post.category && (
-          <span className="absolute left-3.5 top-3.5 rounded-full border border-ink/10 bg-paper/90 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.06em] text-ink backdrop-blur-sm">
+          <span className="absolute left-3.5 top-3.5 rounded-full border border-line bg-paper-raised/90 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.06em] text-accent shadow-[0_2px_10px_-6px_rgba(21,65,116,0.45)] backdrop-blur-sm">
             {post.category.name}
           </span>
         )}

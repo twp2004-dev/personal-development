@@ -21,10 +21,10 @@ export default function GlobalRouteError({ error, reset }: { error: Error & { di
         {error.digest && <span className="mt-2 block text-xs text-ink-faint">错误编号：{error.digest}</span>}
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <button type="button" onClick={reset} className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-paper transition-opacity hover:opacity-90">
+        <button type="button" onClick={reset} className="glass-btn inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm transition-colors hover:bg-accent-hover">
           <RotateCcw className="h-4 w-4" /> 重新加载
         </button>
-        <Link href="/" className="inline-flex h-11 items-center rounded-full border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-ink">返回首页</Link>
+        <Link href="/" className="glass-btn inline-flex h-11 items-center rounded-full border border-line bg-paper-raised/60 px-5 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent">返回首页</Link>
       </div>
     </div>
   );

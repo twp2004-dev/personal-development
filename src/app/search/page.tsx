@@ -83,7 +83,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
         <form action="/search" method="get" role="search" className="mt-7">
           <label htmlFor="search-q" className="sr-only">搜索关键词</label>
-          <div className="flex items-center gap-2 rounded-2xl border border-line bg-paper-raised p-2 shadow-[0_12px_32px_-24px_rgba(27,26,23,0.35)] transition-colors focus-within:border-ink">
+          <div className="flex items-center gap-2 rounded-2xl border border-line bg-paper-raised p-2 shadow-[var(--shadow-soft)] transition-colors focus-within:border-accent/60">
             <Search className="ml-3 h-5 w-5 shrink-0 text-ink-faint" />
             <input
               id="search-q"
@@ -94,7 +94,7 @@ export default async function SearchPage({ searchParams }: Props) {
               placeholder="输入关键词，例如：Next.js、独立开发、读书…"
               className="h-11 min-w-0 flex-1 bg-transparent px-2 text-base text-ink outline-none placeholder:text-ink-faint"
             />
-            <button type="submit" className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-ink px-6 text-sm font-semibold text-paper transition-opacity hover:opacity-90">
+            <button type="submit" className="glass-btn inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-6 text-sm font-semibold text-accent-ink shadow-sm transition-colors hover:bg-accent-hover">
               搜索
             </button>
           </div>
@@ -106,7 +106,7 @@ export default async function SearchPage({ searchParams }: Props) {
             {liveTags.length > 0 ? (
               <div className="mt-4 flex flex-wrap gap-2">
                 {liveTags.map((tag) => (
-                  <Link key={tag.id} href={`/search?q=${encodeURIComponent(tag.name)}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper-raised px-4 py-2 text-sm text-ink-soft transition-colors hover:border-accent hover:text-accent">
+                  <Link key={tag.id} href={`/search?q=${encodeURIComponent(tag.name)}`} className="glass-btn inline-flex items-center gap-1.5 rounded-full border border-line bg-paper-raised px-4 py-2 text-sm text-ink-soft transition-colors hover:border-accent hover:text-accent">
                     #{tag.name}
                     <span className="text-xs text-ink-faint">{tag._count.posts}</span>
                   </Link>
@@ -116,8 +116,8 @@ export default async function SearchPage({ searchParams }: Props) {
               <p className="mt-4 text-sm text-ink-faint">暂时没有可浏览的标签。</p>
             )}
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/blog" className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-5 text-sm font-semibold text-ink hover:border-ink">浏览全部文章 <ArrowUpRight className="h-3.5 w-3.5" /></Link>
-              <Link href="/projects" className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-5 text-sm font-semibold text-ink hover:border-ink">浏览项目 <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+              <Link href="/blog" className="glass-btn inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-paper-raised px-5 text-sm font-semibold text-ink hover:border-accent/50 hover:text-accent">浏览全部文章 <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+              <Link href="/projects" className="glass-btn inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-paper-raised px-5 text-sm font-semibold text-ink hover:border-accent/50 hover:text-accent">浏览项目 <ArrowUpRight className="h-3.5 w-3.5" /></Link>
             </div>
           </div>
         )}
@@ -138,7 +138,7 @@ export default async function SearchPage({ searchParams }: Props) {
               icon={<SearchX className="h-5 w-5" />}
               title="没有找到相关内容"
               description="试试缩短关键词、换一种说法，或者浏览全部文章与项目。"
-              action={<Link href="/blog" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-sm font-semibold text-paper hover:opacity-90">浏览全部文章</Link>}
+              action={<Link href="/blog" className="glass-btn inline-flex h-10 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm hover:bg-accent-hover">浏览全部文章</Link>}
             />
           ) : (
             <div className="mt-10 space-y-14">

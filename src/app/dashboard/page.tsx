@@ -61,7 +61,7 @@ export default async function DashboardOverviewPage() {
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
-            <Link key={stat.label} href={stat.href} className="group rounded-xl border border-line bg-paper-raised p-5 transition-colors hover:border-ink/30">
+            <Link key={stat.label} href={stat.href} className="group rounded-xl border border-line bg-paper-raised p-5 transition-colors hover:border-accent/40">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium tracking-[0.08em] text-ink-faint">{stat.label}</span>
                 <Icon className="h-4 w-4 text-ink-faint transition-colors group-hover:text-accent" />

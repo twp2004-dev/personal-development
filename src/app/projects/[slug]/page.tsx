@@ -112,7 +112,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <div className="col-span-2 bg-paper-raised p-4">
                 <dt className="text-[0.68rem] tracking-[0.12em] text-ink-faint">作者</dt>
                 <dd className="mt-1.5 inline-flex items-center gap-2 text-sm font-semibold text-ink">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink font-serif text-[0.65rem] text-paper">{initials(project.author.name)}</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-soft font-serif text-[0.65rem] text-accent">{initials(project.author.name)}</span>
                   {project.author.name}
                 </dd>
               </div>
@@ -122,12 +122,12 @@ export default async function ProjectDetailPage({ params }: Props) {
           {(demoUrl || repoUrl) && (
             <div className="mt-7 flex flex-wrap gap-3">
               {demoUrl && (
-                <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover">
+                <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="glass-btn inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover">
                   <ExternalLink className="h-4 w-4" /> 访问在线演示
                 </a>
               )}
               {repoUrl && (
-                <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-ink/5">
+                <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="glass-btn inline-flex h-11 items-center gap-2 rounded-full border border-line-strong bg-paper-raised/60 px-5 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:bg-accent-soft/50 hover:text-accent">
                   <GithubIcon className="h-4 w-4" /> 查看源码
                 </a>
               )}
@@ -177,7 +177,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {project.author.bio && (
               <div className="rounded-2xl border border-line bg-paper-raised p-6">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-serif text-sm font-semibold text-paper">{initials(project.author.name)}</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft font-serif text-sm font-semibold text-accent">{initials(project.author.name)}</span>
                   <div>
                     <p className="font-serif text-base font-bold text-ink">{project.author.name}</p>
                     <p className="text-xs text-ink-faint">项目作者</p>

@@ -45,6 +45,10 @@ export const profileSchema = z.object({
   bio: z.string().trim().max(280, "个人简介最多 280 个字符").optional().default(""),
 });
 
+export const avatarSchema = z.object({
+  image: optionalAsset,
+});
+
 export const passwordChangeSchema = z
   .object({
     currentPassword: z.string().min(1, "请输入当前密码").max(72),

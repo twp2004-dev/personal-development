@@ -32,8 +32,8 @@ export function ProjectLikeButton({ projectId, initialLiked, initialLikes }: { p
         disabled={pending}
         aria-pressed={liked}
         className={cn(
-          "inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-all duration-200 disabled:opacity-60",
-          liked ? "border-accent bg-accent text-accent-ink" : "border-line bg-paper-raised text-ink hover:border-accent hover:text-accent",
+          "glass-btn inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold disabled:opacity-60",
+          liked ? "bg-accent text-accent-ink" : "bg-paper-raised/60 text-ink hover:text-accent",
         )}
       >
         {pending ? <LoaderCircle className="h-4 w-4 spin" /> : <Heart className={cn("h-4 w-4", liked && "fill-current")} />}

@@ -63,7 +63,7 @@ export default async function DashboardUsersPage({
       <div className="flex flex-col gap-3 rounded-xl border border-line bg-paper-raised p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-1.5">
           {[{ value: "", label: "全部成员" }, { value: "ADMIN", label: "管理员" }, { value: "USER", label: "普通用户" }].map((tab) => (
-            <Link key={tab.value || "all"} href={tabHref(tab.value)} className={cn("rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors", role === tab.value ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink")}>{tab.label}</Link>
+            <Link key={tab.value || "all"} href={tabHref(tab.value)} className={cn("rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors", role === tab.value ? "bg-accent-soft text-accent" : "text-ink-soft hover:bg-accent-soft/60 hover:text-accent")}>{tab.label}</Link>
           ))}
         </div>
         <form method="get" action="/dashboard/users" className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export default async function DashboardUsersPage({
               return (
                 <li key={user.id} className="flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink font-serif text-sm font-semibold text-paper">{initials(user.name)}</span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft font-serif text-sm font-semibold text-accent">{initials(user.name)}</span>
                     <div className="min-w-0">
                       <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">
                         <span className="truncate">{user.name}</span>

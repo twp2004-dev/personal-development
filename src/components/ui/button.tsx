@@ -5,13 +5,14 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger" | "soft";
 type Size = "sm" | "md" | "lg" | "icon";
 
+// 玻璃质感：所有变体共享 .glass-btn 的毛玻璃底、白色描边与柔光阴影，只改变语义色。
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink hover:bg-accent-hover shadow-sm",
-  secondary: "bg-ink text-paper hover:opacity-90",
-  outline: "border border-line-strong bg-transparent text-ink hover:border-ink hover:bg-ink/5",
-  ghost: "text-ink-soft hover:bg-ink/5 hover:text-ink",
-  danger: "bg-[#9f2d20] text-white hover:bg-[#84241a]",
-  soft: "bg-accent-soft text-accent hover:bg-accent-soft/70",
+  primary: "glass-btn bg-accent text-accent-ink hover:bg-accent-hover",
+  secondary: "glass-btn bg-accent-soft text-accent hover:bg-accent-soft/70",
+  outline: "glass-btn bg-paper-raised/60 text-ink hover:text-accent",
+  ghost: "glass-btn bg-paper-raised/45 text-ink-soft hover:text-ink",
+  danger: "glass-btn bg-[var(--danger)] text-white hover:bg-[var(--danger-hover)]",
+  soft: "glass-btn bg-accent-soft text-accent hover:bg-accent-soft/70",
 };
 
 const SIZES: Record<Size, string> = {
@@ -31,7 +32,7 @@ export function buttonClasses({
   className?: string;
 } = {}) {
   return cn(
-    "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full font-semibold tracking-[0.01em] transition-all duration-200 disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[14px] font-semibold tracking-[0.01em] disabled:pointer-events-none disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],
     className,

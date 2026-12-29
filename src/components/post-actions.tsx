@@ -59,8 +59,8 @@ export function PostActions({
           disabled={likePending}
           aria-pressed={liked}
           className={cn(
-            "inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-all duration-200 disabled:opacity-60",
-            liked ? "border-accent bg-accent text-accent-ink" : "border-line bg-paper-raised text-ink hover:border-accent hover:text-accent",
+            "glass-btn inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold disabled:opacity-60",
+            liked ? "bg-accent text-accent-ink" : "bg-paper-raised/60 text-ink hover:text-accent",
           )}
         >
           {likePending ? <LoaderCircle className="h-4 w-4 spin" /> : <Heart className={cn("h-4 w-4", liked && "fill-current")} />}
@@ -73,8 +73,8 @@ export function PostActions({
           disabled={bookmarkPending}
           aria-pressed={bookmarked}
           className={cn(
-            "inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-all duration-200 disabled:opacity-60",
-            bookmarked ? "border-forest bg-forest text-paper" : "border-line bg-paper-raised text-ink hover:border-forest hover:text-forest",
+            "glass-btn inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold disabled:opacity-60",
+            bookmarked ? "bg-accent-soft text-accent" : "bg-paper-raised/60 text-ink hover:text-accent",
           )}
         >
           {bookmarkPending ? <LoaderCircle className="h-4 w-4 spin" /> : <Bookmark className={cn("h-4 w-4", bookmarked && "fill-current")} />}

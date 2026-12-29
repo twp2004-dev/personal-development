@@ -116,3 +116,8 @@ export type Setting = Prisma.SettingModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model ReadingHistory
+ * 登录读者的阅读记录：每篇文章每人只保留最近一次阅读时间。
+ */
+export type ReadingHistory = Prisma.ReadingHistoryModel

@@ -3,15 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FolderOpen } from "lucide-react";
 import { prisma } from "@/lib/db";
-import { PostCard } from "@/components/post-card";
-import { Pagination } from "@/components/pagination";
+import { PostRow } from "@/components/post-row";
+import { BreadcrumbPager } from "@/components/breadcrumb-pager";
 import { EmptyState } from "@/components/ui/feedback";
 import { firstParam, pageRange, parsePage } from "@/lib/utils";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 10;
 const postInclude = {
   category: { select: { name: true, slug: true } },
   tags: { include: { tag: { select: { name: true, slug: true } } } },
+  author: { select: { name: true, image: true } },
+  _count: { select: { comments: { where: { status: "APPROVED" as const } }, likes: true } },
 } as const;
 
 type Props = {
@@ -37,18 +39,11 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   const where = { status: "PUBLISHED" as const, categoryId: category.id };
   const count = await prisma.post.count({ where });
-  const { page, totalPages, skip, total } = pageRange(count, parsePage(firstParam(sp.page)), PAGE_SIZE);
+  const { page, skip, total } = pageRange(count, parsePage(firstParam(sp.page)), PAGE_SIZE);
   const posts = await prisma.post.findMany({ where, orderBy: { publishedAt: "desc" }, skip, take: PAGE_SIZE, include: postInclude });
 
   return (
     <div className="wrap py-12 sm:py-16">
-      <nav aria-label="面包屑" className="flex items-center gap-2 text-xs tracking-[0.08em] text-ink-faint">
-        <Link href="/" className="hover:text-accent">首页</Link>
-        <span aria-hidden="true">/</span>
-        <Link href="/blog" className="hover:text-accent">文章</Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-ink-soft">分类</span>
-      </nav>
 
       <header className="mt-7 border-b border-line pb-9">
         <div className="flex flex-wrap items-center gap-4">
@@ -66,16 +61,23 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         <p className="mt-3 text-xs tracking-[0.08em] text-ink-faint">共 {total} 篇文章</p>
       </header>
 
-      <div className="mt-10">
+      <div className="mt-8">
         {posts.length > 0 ? (
           <>
-            <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="flex flex-col gap-4">
               {posts.map((post, index) => (
-                <PostCard key={post.id} post={post} index={index} priority={index < 3} />
+                <PostRow key={post.id} post={post} index={index} priority={index < 2} />
               ))}
             </div>
-            <div className="mt-14">
-              <Pagination page={page} totalPages={totalPages} total={total} basePath={`/categories/${category.slug}`} />
+            <div className="mt-8">
+              <BreadcrumbPager
+                crumbs={[{ label: "首页", href: "/" }, { label: "文章列表", href: "/blog" }, { label: category.name }]}
+                label={`分类 · ${category.name}`}
+                page={page}
+                total={total}
+                pageSize={PAGE_SIZE}
+                basePath={`/categories/${category.slug}`}
+              />
             </div>
           </>
         ) : (
@@ -83,7 +85,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             icon={<FolderOpen className="h-5 w-5" />}
             title="这个分类下暂时没有文章"
             description="换个分类看看，或回到全部文章列表。"
-            action={<Link href="/blog" className="inline-flex h-10 items-center rounded-full bg-ink px-5 text-sm font-semibold text-paper hover:opacity-90">全部文章</Link>}
+            action={<Link href="/blog" className="glass-btn inline-flex h-10 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm hover:bg-accent-hover">全部文章</Link>}
           />
         )}
       </div>

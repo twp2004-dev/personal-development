@@ -178,7 +178,7 @@ export default async function PostDetailPage({ params }: Props) {
 
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-line py-4">
             <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-ink font-serif text-sm font-semibold text-paper">
+              <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft font-serif text-sm font-semibold text-accent">
                 {initials(post.author.name)}
               </span>
               <div className="leading-tight">
@@ -241,7 +241,7 @@ export default async function PostDetailPage({ params }: Props) {
 
           <div className="mt-10 rounded-2xl border border-line bg-paper-deep/50 p-6 sm:p-7">
             <div className="flex items-start gap-4">
-              <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink font-serif text-lg font-semibold text-paper">
+              <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-soft font-serif text-lg font-semibold text-accent">
                 {initials(post.author.name)}
               </span>
               <div className="min-w-0">

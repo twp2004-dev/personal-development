@@ -32,13 +32,13 @@ export function DashboardNav({ pendingComments, pendingReports }: { pendingComme
             aria-current={active ? "page" : undefined}
             className={cn(
               "inline-flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors",
-              active ? "bg-ink text-paper" : "text-ink-soft hover:bg-ink/5 hover:text-ink",
+              active ? "bg-accent-soft font-semibold text-accent" : "text-ink-soft hover:bg-accent-soft/60 hover:text-accent",
             )}
           >
             <Icon className="h-4 w-4 shrink-0" />
             <span className="whitespace-nowrap">{item.label}</span>
             {badgeCount > 0 && (
-              <span className={cn("ml-auto inline-flex min-w-5 items-center justify-center rounded-full px-1.5 text-[0.68rem] font-semibold", active ? "bg-paper/20 text-paper" : "bg-accent-soft text-accent")}>
+              <span className={cn("ml-auto inline-flex min-w-5 items-center justify-center rounded-full px-1.5 text-[0.68rem] font-semibold", active ? "bg-paper-raised/80 text-accent" : "bg-accent-soft text-accent")}>
                 {badgeCount}
               </span>
             )}
