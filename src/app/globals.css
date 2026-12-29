@@ -563,13 +563,14 @@ button:disabled {
   top: calc(100% + 2px);
   z-index: 2;
   padding: 18px 20px;
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 20px;
-  background: linear-gradient(145deg, var(--glass-strong), var(--glass-bg));
-  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
+  /* 快捷抽屉需要纯白实底，避免透出下方页面内容导致文字看不清。 */
+  background: #ffffff;
+  box-shadow: 0 24px 60px -24px rgba(24, 62, 106, 0.32), 0 6px 18px -10px rgba(24, 62, 106, 0.16);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -583,6 +584,13 @@ button:disabled {
   visibility: visible;
   pointer-events: auto;
   transform: none;
+}
+
+/* 深色模式下同样使用实底（深蓝），保证浅色文字清晰可读。 */
+.dark .c-web-navbar .nb-drawer {
+  background: #122438;
+  border-color: var(--line);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6), 0 6px 18px -10px rgba(0, 0, 0, 0.4);
 }
 
 .c-web-navbar .nb-drawer-label {
