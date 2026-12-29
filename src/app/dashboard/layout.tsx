@@ -16,10 +16,7 @@ export const metadata: Metadata = {
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const user = await requireAdmin();
-  const [pendingComments, pendingReports] = await Promise.all([
-    prisma.comment.count({ where: { status: "PENDING" } }),
-    prisma.commentReport.count({ where: { status: "PENDING" } }),
-  ]);
+  const pendingComments = await prisma.comment.count({ where: { status: "PENDING" } });
 
   return (
     <div className="wrap py-8 sm:py-10">
@@ -38,7 +35,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
               <span className="block text-[0.7rem] tracking-[0.08em] text-ink-faint">站点管理员</span>
             </span>
           </div>
-          <DashboardNav pendingComments={pendingComments} pendingReports={pendingReports} />
+          <DashboardNav pendingComments={pendingComments} />
           <Link href="/" className="mt-3 hidden items-center gap-1.5 px-3.5 text-xs font-medium text-ink-soft transition-colors hover:text-accent lg:inline-flex">
             <ArrowUpRight className="h-3.5 w-3.5" /> 返回前台
           </Link>

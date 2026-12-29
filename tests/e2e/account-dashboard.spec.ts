@@ -97,7 +97,7 @@ test.describe("账号与后台联动", () => {
       expect(report.reason).toBe("spam");
       expect(report.detail).toBe(detail);
 
-      // 切换为管理员：后台概览与侧栏都提供直达「举报待处理」的可点击入口
+      // 切换为管理员：后台概览的「待处理举报」磁贴可直达「举报待处理」；侧栏不再重复放置该入口
       await page.context().clearCookies();
       await loginAs(page, ADMIN.email, ADMIN.password);
       await page.goto("/dashboard");
@@ -105,8 +105,8 @@ test.describe("账号与后台联动", () => {
       await expect(overviewReports).toHaveCount(1);
       await expect(overviewReports).toContainText("待处理举报");
       const sidebarReports = page.locator('aside a[href="/dashboard/comments?tab=reports"]');
-      await expect(sidebarReports).toBeVisible();
-      await sidebarReports.click();
+      await expect(sidebarReports).toHaveCount(0);
+      await overviewReports.click();
       await page.waitForURL(/\/dashboard\/comments\?tab=reports$/);
       await expect(page.getByRole("heading", { name: "评论审核" })).toBeVisible();
       await expect(page.locator('a[href="/dashboard/comments?tab=reports"]').filter({ hasText: "举报待处理" })).toBeVisible();
