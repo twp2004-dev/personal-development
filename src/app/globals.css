@@ -528,8 +528,9 @@ button:disabled {
 }
 
 .c-web-navbar .nb-ham:hover {
-  background: var(--glass-strong);
-  color: var(--accent);
+  /* 悬停与展开同为蓝色实底：再次点击收起时按钮不会先闪回灰白。 */
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .c-web-navbar .nb-ham:active {
@@ -548,6 +549,12 @@ button:disabled {
   stroke-width: 1.7;
   stroke-linecap: round;
   transform-origin: 9px 9px;
+  /* 收起（回到三横线）走平滑缓出，不回弹、不抖动。 */
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.16s ease;
+}
+
+.c-web-navbar.is-menu .nb-ham-lines path {
+  /* 展开仍保留弹簧手感。 */
   transition: transform 0.3s var(--nb-sp), opacity 0.18s ease;
 }
 
@@ -576,7 +583,8 @@ button:disabled {
   pointer-events: none;
   transform: translateY(-8px) scale(0.98);
   transform-origin: 50% 0;
-  transition: opacity 0.22s ease, transform 0.32s var(--nb-sp), visibility 0.22s ease;
+  /* 收起：平滑缓出、不回弹；淡出与位移动画结束后才真正隐藏，避免中途突然消失。 */
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.2s;
 }
 
 .c-web-navbar.is-menu .nb-drawer {
@@ -584,6 +592,8 @@ button:disabled {
   visibility: visible;
   pointer-events: auto;
   transform: none;
+  /* 展开：保留弹簧手感，并立即显示。 */
+  transition: opacity 0.22s ease, transform 0.32s var(--nb-sp), visibility 0s linear 0s;
 }
 
 /* 深色模式下同样使用实底（深蓝），保证浅色文字清晰可读。 */
@@ -1076,5 +1086,10 @@ button:disabled {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+  /* 减少动态效果时取消收起时延迟隐藏，让抽屉即时关闭。 */
+  .c-web-navbar .nb-drawer,
+  .c-web-navbar.is-menu .nb-drawer {
+    transition-delay: 0s !important;
   }
 }
