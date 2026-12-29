@@ -26,10 +26,12 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Prisma 7 · PostgreSQL
 | 作品集 | 公开项目列表（每页 4 个，同样使用仅页号的极简分页）、按技术栈筛选、项目详情、访问演示与仓库链接、点赞 |
 | 搜索 | 站内搜索文章与项目（标题/摘要/正文/标签/技术栈），热门标签推荐，无结果空状态 |
 | 关于与 SEO | 关于页（站点设置驱动）、联系邮箱、sitemap.xml、robots.txt、canonical、Open Graph、Twitter Card、JSON-LD 结构化数据 |
-| 读者账号 | 注册、登录、退出、个人中心、独立资料编辑页 `/profile/edit`（编辑昵称与简介、修改密码、点击或拖选本地图片上传头像、恢复默认头像） |
+| 读者账号 | 注册、登录、退出、个人中心、独立资料编辑页 `/profile/edit`（编辑昵称与简介、修改密码、点击或拖选本地图片上传头像、恢复默认头像）；顶栏、个人中心与后台侧栏显示的是同一张账号头像，更换或恢复默认后同步生效 |
 | 联系方式 | 页脚「微信」「QQ」图标：鼠标悬停（或键盘聚焦）浮出对应二维码，点击进入 `/contact/wechat` 或 `/contact/qq` 二维码页面；图片只保留二维码本体与白色留白，不含头像、昵称或原卡片文案 |
 | 读者互动 | 点赞、收藏、发表评论与回复、举报评论；个人中心展示最近阅读、最近点赞、最近评论与我的收藏（最近阅读在登录状态下打开文章时自动记录，对同一篇文章更新时间） |
-| 后台概览 | 已发布文章、草稿、项目、待审评论、待处理举报、用户、点赞、收藏等统计，最近内容与待办 |
+| 后台概览 | 已发布文章、草稿、项目、待审评论、待处理举报、用户、点赞、收藏等统计，最近内容与待办；概览中的「待处理举报」磁贴与左侧栏的「待处理举报」入口均可点击，直达举报审核页 `/dashboard/comments?tab=reports` |
+| 举报处理 | 登录读者可在文章评论区举报他人评论（垃圾广告、辱骂攻击、与文章无关、其他，可附补充说明）；管理员在「评论审核 → 举报待处理」查看举报详情，选择「隐藏评论」（评论从公开区隐藏，相关待处理举报一并处理）或「驳回举报」（评论保留），操作写入审计日志 |
+| 后台入口 | 管理员可从顶部快捷抽屉的「管理后台」，或个人中心页的「进入后台」按钮进入后台；顶栏右侧不再单独放置「后台」按钮，保持简洁 |
 | 文章管理 | TipTap 富文本编辑器（标题、列表、引用、链接、图片、代码块、分隔线等）、工具栏、预览、保存为草稿/发布、撤回、归档、删除、自动拼音 Slug、封面预设或本地上传封面图、标签与分类、精选标记 |
 | 项目管理 | 新建/编辑/发布/下架/删除项目，技术栈标签、演示与仓库链接、排序、精选标记、发布时间、预设封面或本地上传封面图 |
 | 评论管理 | 按状态筛选（全部/待审核/已公开/已隐藏/举报）、关键词搜索、通过/隐藏/退回待审、处理举报、永久删除评论（级联清理回复与举报） |
@@ -195,7 +197,7 @@ npm run lint        # ESLint
 npm run typecheck   # TypeScript
 npm test            # 9 个测试文件 / 49 条单元测试
 npm run build       # 生产构建
-npm run test:e2e    # 5 个 spec / 16 条 Playwright 端到端测试
+npm run test:e2e    # 6 个 spec / 18 条 Playwright 端到端测试
 ```
 
 - **单元测试**（`tests/unit`）：Sanitize 与 XSS、Zod 校验规则、拼音 Slug 与唯一 Slug、标签与技术栈解析、分页/时间/URL 安全工具、内存限流、文章目录生成、图片上传规则（文件头识别/角色权限/5MB 上限）、极简页码分页器（buildPages）与文章/项目分页范围。
@@ -204,7 +206,8 @@ npm run test:e2e    # 5 个 spec / 16 条 Playwright 端到端测试
   - `interaction.spec.ts`：新读者注册、点赞、收藏、评论待审核、管理员审核公开、前台可见、管理员永久删除评论；
   - `admin.spec.ts`：管理员富文本新建/预览/发布/搜索/编辑/删除文章，新建/预览/发布/技术筛选/删除项目；
   - `brand.spec.ts`：杨桃coding 品牌标识、双联系邮箱、页脚社交图标与注册/登录字段图标不遮挡；页脚微信/QQ 悬停浮出仅含二维码的浮层、点击进入对应二维码页面；
-  - `features.spec.ts`：文章每页 10 篇 / 项目每页 4 个的分页、仅页号的极简分页（无面包屑与范围文字）、上下页与页码跳转、当前页加粗与下划线样式；读者编辑资料、上传本地头像、头像经 `/uploads/...` 正常访问并恢复默认头像。
+  - `features.spec.ts`：文章每页 10 篇 / 项目每页 4 个的分页、仅页号的极简分页（无面包屑与范围文字）、上下页与页码跳转、当前页加粗与下划线样式；读者编辑资料、上传本地头像、头像经 `/uploads/...` 正常访问并恢复默认头像；
+  - `account-dashboard.spec.ts`：后台上传新头像后顶栏与后台侧栏显示同一头像、顶栏不再有「后台」快捷按钮；读者在评论区举报他人评论 → 管理员从概览或侧栏「待处理举报」入口进入审核页 → 驳回举报时评论保留、隐藏评论时评论从公开区消失。
 - **E2E 运行须知**：需要项目已 `npm run build`，且 PostgreSQL 正在运行。Playwright 会复用 `http://127.0.0.1:3000` 上已运行的服务；如果该端口没有服务，会按配置自动执行 `npm run start -- -p 3000`。默认使用系统已安装的 Chrome（`channel: chrome`），可通过 `E2E_BASE_URL`、`PLAYWRIGHT_CHANNEL` 覆盖；使用其它 Chromium 时可执行 `npx playwright install chromium` 并设置 `PLAYWRIGHT_CHANNEL=chromium`。测试数据均带唯一后缀与标记（`@e2e.example.com`、`E2E-测试文章-`、`E2E-测试项目-`、`E2E-COMMENT-`），每个 spec 结束后自动清理。
 
 ## 项目结构
@@ -239,7 +242,7 @@ npm run test:e2e    # 5 个 spec / 16 条 Playwright 端到端测试
 │  │  ├─ api/                    # /api/auth、/api/upload、/api/preview、/api/posts/[id]/view
 │  │  ├─ sitemap.ts robots.ts    # SEO
 │  │  └─ globals.css             # 主题变量与 .prose-editorial 排版
-│  ├─ components/                # 前台组件（含 breadcrumb-pager.tsx、post-row.tsx、avatar-uploader.tsx）、编辑器、后台表单（含 cover-uploader.tsx）与通用 UI
+│  ├─ components/                # 前台组件（含 site-pager.tsx、post-row.tsx、avatar-uploader.tsx）、编辑器、后台表单（含 cover-uploader.tsx）与通用 UI
 │  ├─ lib/                       # db、auth、settings、sanitize、validation、slug、toc、upload、rate-limit 等
 │  ├─ generated/prisma/          # 生成的 Prisma Client（已提交，便于离线启动）
 │  └─ auth.ts
@@ -312,6 +315,7 @@ npm run test:e2e    # 5 个 spec / 16 条 Playwright 端到端测试
   | 1.4.0 | `v1.4` | 页脚微信/QQ 悬停浮出二维码、点击进入二维码页面（仅保留二维码裁剪图） |
   | 1.5.0 | `v1.5` | 顶部快捷导航抽屉改为纯白实底（深色模式深蓝实底），修复透出底层内容导致看不清的问题 |
   | 1.6.0 | `v1.6` | 优化快捷导航抽屉收起动画：平滑缓出、不再回弹或中途消失，图标与按钮颜色自然过渡 |
+  | 1.7.0 | `v1.7` | 移除顶栏「后台」快捷按钮；后台侧栏头像与顶栏、个人中心共用同一账号头像；待处理举报入口可点击直达举报审核页，并补充举报与后台联动测试 |
 
 ## VS Code 开发
 

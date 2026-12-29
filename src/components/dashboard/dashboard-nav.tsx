@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Folder, LayoutDashboard, MessageSquare, Settings, Tags, Users } from "lucide-react";
+import { ArrowUpRight, FileText, Folder, LayoutDashboard, MessageSquare, Settings, Tags, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
@@ -45,9 +45,16 @@ export function DashboardNav({ pendingComments, pendingReports }: { pendingComme
           </Link>
         );
       })}
-      <div className="mt-2 hidden border-t border-line px-3 pt-3 text-[0.72rem] leading-6 text-ink-faint lg:block">
-        待处理举报 <span className="font-semibold text-ink">{pendingReports}</span> 条
-      </div>
+      <Link
+        href="/dashboard/comments?tab=reports"
+        aria-label={`待处理举报 ${pendingReports} 条，前往处理`}
+        className="mt-2 hidden items-center justify-between gap-2 rounded-lg border border-line px-3 py-2 text-[0.72rem] leading-5 text-ink-faint transition-colors hover:border-accent/40 hover:bg-accent-soft/50 hover:text-accent lg:flex"
+      >
+        <span>
+          待处理举报 <span className="font-semibold text-ink">{pendingReports}</span> 条
+        </span>
+        <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      </Link>
     </nav>
   );
 }

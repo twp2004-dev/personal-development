@@ -89,12 +89,6 @@ export function SiteHeader({ user, siteName }: { user: HeaderUser; siteName: str
 
             {user ? (
               <>
-                {user.role === "ADMIN" && (
-                  <Link href="/dashboard" className="nb-auth-btn hidden md:inline-flex">
-                    <LayoutDashboard className="h-4 w-4" />
-                    后台
-                  </Link>
-                )}
                 <Link
                   href="/profile"
                   className="glass-btn hidden items-center gap-1.5 rounded-[14px] py-1 pl-1 pr-2.5 text-[0.82rem] font-semibold text-ink md:inline-flex"

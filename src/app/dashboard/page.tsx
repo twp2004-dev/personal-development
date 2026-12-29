@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bookmark, Clock3, FileText, Folder, Heart, MessageSquare, ShieldAlert, Users } from "lucide-react";
+import { ArrowUpRight, Bookmark, Clock3, FileText, Folder, Heart, MessageSquare, ShieldAlert, Users } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { formatDateTime, truncate } from "@/lib/utils";
 
@@ -82,10 +82,13 @@ export default async function DashboardOverviewPage() {
           <Bookmark className="h-4 w-4 text-accent" />
           <span className="text-sm text-ink-soft">文章收藏 <span className="font-semibold text-ink">{bookmarkCount}</span></span>
         </div>
-        <div className="flex items-center gap-3 rounded-xl border border-line bg-paper-raised px-4 py-3.5">
-          <ShieldAlert className="h-4 w-4 text-accent" />
+        <Link href="/dashboard/comments?tab=reports" className="group flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-paper-raised px-4 py-3.5 transition-colors hover:border-accent/40 hover:bg-accent-soft/30">
+          <ShieldAlert className="h-4 w-4 shrink-0 text-accent" />
           <span className="text-sm text-ink-soft">待处理举报 <span className="font-semibold text-ink">{pendingReports}</span></span>
-        </div>
+          <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-accent">
+            {pendingReports > 0 ? "去处理" : "查看"} <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+        </Link>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
